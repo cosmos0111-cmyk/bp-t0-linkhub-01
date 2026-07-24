@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#f7f4ec"/>
-  <path d="M24 34c-5 0-9-4-9-9s4-9 9-9h8v6h-8a3 3 0 0 0 0 6h8v6h-8Z" fill="#0f6f68"/>
-  <path d="M32 48h8a3 3 0 0 0 0-6h-8v-6h8c5 0 9 4 9 9s-4 9-9 9h-8v-6Z" fill="#b84a2f"/>
-  <path d="M25 29h14v6H25z" fill="#1f2a2e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>백링크 허브 사이트 등록 링크 디렉토리</title>
+  <rect width="64" height="64" rx="15" fill="hsl(195 71% 39%)"/>
+  <g transform="rotate(0 32 32)"><rect x="14" y="34" width="9" height="16" rx="2" fill="hsl(195 24% 96%)"/><rect x="27" y="26" width="9" height="24" rx="2" fill="hsl(195 24% 96%)"/><rect x="40" y="16" width="9" height="34" rx="2" fill="hsl(298 68% 64%)"/></g>
 </svg>
