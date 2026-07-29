@@ -1,14 +1,5 @@
 User-agent: *
 Allow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Yeti
-Allow: /
-
 Sitemap: https://link-hub.org/sitemap.xml
 Sitemap: https://link-hub.org/sitemap-index.xml
