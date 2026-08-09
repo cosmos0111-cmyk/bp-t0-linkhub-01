@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://link-hub.org/sitemap.xml
+Sitemap: https://link-hub.org/sitemap-pages.xml
 Sitemap: https://link-hub.org/sitemap-index.xml

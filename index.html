@@ -1,710 +1,709 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Link Hub | 검증된 사이트 링크 디렉토리와 백링크 허브</title>
-  <meta name="description" content="Link Hub는 운영 중인 사이트와 백링크 자료를 정리한 링크 디렉토리입니다. 검증된 도메인, 사이트맵, 검색엔진 접근성을 기준으로 큐레이션합니다.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="bpaas-design-system" content="link-hub-directory">
-  <meta name="bpaas-design-theme" content="kr-editorial-index">
-  <link rel="canonical" href="https://link-hub.org/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Link Hub | 검증된 사이트 링크 디렉토리">
-  <meta property="og:description" content="운영 사이트, 백링크 자료, 검색엔진 접근성을 한 곳에서 정리하는 링크 허브입니다.">
-  <meta property="og:url" content="https://link-hub.org/">
-  <meta property="og:image" content="https://link-hub.org/og-image.svg">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #171717;
-      --muted: #66645f;
-      --line: #d9d4c8;
-      --paper: #f7f4ec;
-      --panel: #ffffff;
-      --accent: #0f6f68;
-      --accent-2: #b84a2f;
-      --deep: #1f2a2e;
-      font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      letter-spacing: 0;
-    }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px clamp(20px, 5vw, 72px);
-      border-bottom: 1px solid var(--line);
-      background: rgba(247, 244, 236, 0.94);
-      position: sticky;
-      top: 0;
-      z-index: 3;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 17px;
-    }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border: 2px solid var(--deep);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      color: var(--accent);
-      background: var(--panel);
-    }
-    .nav {
-      display: flex;
-      gap: 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-      gap: clamp(28px, 5vw, 70px);
-      padding: clamp(54px, 8vw, 104px) clamp(20px, 5vw, 72px) 44px;
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(42px, 7vw, 92px);
-      line-height: 0.95;
-      margin: 0 0 24px;
-      max-width: 850px;
-    }
-    .lead {
-      font-size: clamp(17px, 2vw, 21px);
-      color: #45413b;
-      line-height: 1.75;
-      max-width: 760px;
-      margin: 0;
-    }
-    .proof-panel {
-      border: 1px solid var(--deep);
-      background: var(--panel);
-      padding: 24px;
-      align-self: end;
-      box-shadow: 8px 8px 0 var(--deep);
-    }
-    .proof-panel strong {
-      display: block;
-      font-size: 38px;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .proof-panel span {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .visual-band {
-      padding: 0 clamp(20px, 5vw, 72px) 54px;
-      border-bottom: 1px solid var(--line);
-    }
-    .visual-band figure {
-      margin: 0;
-      display: grid;
-      gap: 12px;
-    }
-    .visual-band img {
-      width: 100%;
-      display: block;
-      max-height: 560px;
-      object-fit: cover;
-      border: 1px solid var(--deep);
-      background: var(--panel);
-    }
-    .visual-band figcaption {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    main {
-      padding: 46px clamp(20px, 5vw, 72px) 80px;
-    }
-    .asset-ledger {
-      display: grid;
-      grid-template-columns: 1.2fr repeat(3, minmax(0, 0.7fr));
-      gap: 0;
-      border: 1px solid var(--deep);
-      background: var(--panel);
-      margin-bottom: 50px;
-    }
-    .ledger-cell {
-      padding: 24px;
-      border-right: 1px solid var(--line);
-      min-height: 140px;
-    }
-    .ledger-cell:last-child { border-right: 0; }
-    .ledger-cell strong {
-      display: block;
-      font-size: clamp(28px, 4vw, 48px);
-      line-height: 1;
-      margin: 8px 0 10px;
-      font-family: Georgia, "Times New Roman", serif;
-    }
-    .ledger-cell span {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border: 1px solid var(--line);
-      background: var(--panel);
-      margin-bottom: 50px;
-    }
-    .owned-assets {
-      margin-bottom: 54px;
-      border-top: 2px solid var(--deep);
-      padding-top: 32px;
-    }
-    .owned-assets-head {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
-      gap: 28px;
-      align-items: end;
-      margin-bottom: 20px;
-    }
-    .owned-assets-head h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1;
-      margin: 0;
-    }
-    .owned-assets-head p {
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0;
-      font-size: 17px;
-    }
-    .asset-card-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .asset-card {
-      min-height: 230px;
-      padding: 20px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 140ms ease, transform 140ms ease;
-    }
-    .asset-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .asset-card span {
-      color: var(--accent-2);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .asset-card strong {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      line-height: 1.15;
-    }
-    .asset-card em {
-      color: var(--muted);
-      font-style: normal;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-    .principle {
-      padding: 28px;
-      border-right: 1px solid var(--line);
-      min-height: 190px;
-    }
-    .principle:last-child { border-right: 0; }
-    .principle h2,
-    .directory-section h2,
-    .resources h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 30px;
-      margin: 0 0 14px;
-    }
-    .principle p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .section-kicker {
-      color: var(--accent-2);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-    .directory-section {
-      margin: 0 0 54px;
-      padding-top: 8px;
-    }
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .link-card {
-      display: grid;
-      gap: 10px;
-      min-height: 150px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      transition: border-color 140ms ease, transform 140ms ease;
-    }
-    .link-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .link-card strong {
-      font-size: 18px;
-      line-height: 1.35;
-    }
-    .link-card span {
-      color: var(--muted);
-      line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
-    .link-card .link-host {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .resources {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 28px;
-      border-top: 2px solid var(--deep);
-      padding-top: 36px;
-    }
-    .resource-list {
-      display: grid;
-      gap: 12px;
-    }
-    .resource-list a {
-      padding: 16px 18px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--deep);
-      font-weight: 700;
-    }
-    footer {
-      padding: 28px clamp(20px, 5vw, 72px);
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-    @media (max-width: 900px) {
-      .hero,
-      .resources {
-        grid-template-columns: 1fr;
-      }
-      .principles,
-      .asset-ledger,
-      .link-grid,
-      .asset-card-grid,
-      .owned-assets-head {
-        grid-template-columns: 1fr;
-      }
-      .ledger-cell {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .ledger-cell:last-child { border-bottom: 0; }
-      .principle {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .principle:last-child { border-bottom: 0; }
-      .nav { display: none; }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Link Hub",
-    "url": "https://link-hub.org/",
-    "description": "검증된 운영 사이트와 백링크 자료를 정리하는 링크 디렉토리"
-  }
-  </script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Link Hub | 검증된 사이트 링크 디렉토리와 백링크 허브</title>
+ <meta name="description" content="Link Hub는 운영 중인 사이트와 백링크 자료를 정리한 링크 디렉토리입니다. 검증된 도메인, 사이트맵, 검색엔진 접근성을 기준으로 큐레이션합니다.">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <link rel="canonical" href="https://link-hub.org/">
+ <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Link Hub | 검증된 사이트 링크 디렉토리와 백링크 허브">
+ <meta property="og:description" content="Link Hub는 운영 중인 사이트와 백링크 자료를 정리한 링크 디렉토리입니다. 검증된 도메인, 사이트맵, 검색엔진 접근성을 기준으로 큐레이션합니다.">
+ <meta property="og:url" content="https://link-hub.org/">
+ <meta property="og:image" content="https://link-hub.org/og-image.svg">
+ <style>
+ :root {
+ color-scheme: light;
+ --ink: #171717;
+ --muted: #66645f;
+ --line: #d9d4c8;
+ --paper: #f7f4ec;
+ --panel: #ffffff;
+ --accent: #0f6f68;
+ --accent-2: #b84a2f;
+ --deep: #1f2a2e;
+ font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+ }
+ * { box-sizing: border-box; }
+ body {
+ margin: 0;
+ background: var(--paper);
+ color: var(--ink);
+ letter-spacing: 0;
+ }
+ a { color: inherit; text-decoration: none; }
+ .topbar {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 22px clamp(20px, 5vw, 72px);
+ border-bottom: 1px solid var(--line);
+ background: rgba(247, 244, 236, 0.94);
+ position: sticky;
+ top: 0;
+ z-index: 3;
+ }
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ font-weight: 800;
+ font-size: 17px;
+ }
+ .brand-mark {
+ width: 30px;
+ height: 30px;
+ border: 2px solid var(--deep);
+ display: grid;
+ place-items: center;
+ font-size: 14px;
+ color: var(--accent);
+ background: var(--panel);
+ }
+ .nav {
+ display: flex;
+ gap: 22px;
+ color: var(--muted);
+ font-size: 14px;
+ }
+ .hero {
+ display: grid;
+ grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+ gap: clamp(28px, 5vw, 70px);
+ padding: clamp(54px, 8vw, 104px) clamp(20px, 5vw, 72px) 44px;
+ border-bottom: 1px solid var(--line);
+ }
+ .eyebrow {
+ color: var(--accent);
+ text-transform: uppercase;
+ font-size: 12px;
+ font-weight: 800;
+ letter-spacing: 0.12em;
+ margin-bottom: 18px;
+ }
+ h1 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: clamp(42px, 7vw, 92px);
+ line-height: 0.95;
+ margin: 0 0 24px;
+ max-width: 850px;
+ }
+ .lead {
+ font-size: clamp(17px, 2vw, 21px);
+ color: #45413b;
+ line-height: 1.75;
+ max-width: 760px;
+ margin: 0;
+ }
+ .proof-panel {
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ padding: 24px;
+ align-self: end;
+ box-shadow: 8px 8px 0 var(--deep);
+ }
+ .proof-panel strong {
+ display: block;
+ font-size: 38px;
+ line-height: 1;
+ margin-bottom: 8px;
+ }
+ .proof-panel span {
+ color: var(--muted);
+ line-height: 1.6;
+ }
+ .visual-band {
+ padding: 0 clamp(20px, 5vw, 72px) 54px;
+ border-bottom: 1px solid var(--line);
+ }
+ .visual-band figure {
+ margin: 0;
+ display: grid;
+ gap: 12px;
+ }
+ .visual-band img {
+ width: 100%;
+ display: block;
+ max-height: 560px;
+ object-fit: cover;
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ }
+ .visual-band figcaption {
+ color: var(--muted);
+ font-size: 13px;
+ line-height: 1.6;
+ }
+ main {
+ padding: 46px clamp(20px, 5vw, 72px) 80px;
+ }
+ .asset-ledger {
+ display: grid;
+ grid-template-columns: 1.2fr repeat(3, minmax(0, 0.7fr));
+ gap: 0;
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ margin-bottom: 50px;
+ }
+ .ledger-cell {
+ padding: 24px;
+ border-right: 1px solid var(--line);
+ min-height: 140px;
+ }
+ .ledger-cell:last-child { border-right: 0; }
+ .ledger-cell strong {
+ display: block;
+ font-size: clamp(28px, 4vw, 48px);
+ line-height: 1;
+ margin: 8px 0 10px;
+ font-family: Georgia, "Times New Roman", serif;
+ }
+ .ledger-cell span {
+ color: var(--muted);
+ line-height: 1.6;
+ font-size: 14px;
+ }
+ .principles {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ border: 1px solid var(--line);
+ background: var(--panel);
+ margin-bottom: 50px;
+ }
+ .owned-assets {
+ margin-bottom: 54px;
+ border-top: 2px solid var(--deep);
+ padding-top: 32px;
+ }
+ .owned-assets-head {
+ display: grid;
+ grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+ gap: 28px;
+ align-items: end;
+ margin-bottom: 20px;
+ }
+ .owned-assets-head h2 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: clamp(34px, 5vw, 58px);
+ line-height: 1;
+ margin: 0;
+ }
+ .owned-assets-head p {
+ color: var(--muted);
+ line-height: 1.75;
+ margin: 0;
+ font-size: 17px;
+ }
+ .asset-card-grid {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 14px;
+ }
+ .asset-card {
+ min-height: 230px;
+ padding: 20px;
+ background: var(--panel);
+ border: 1px solid var(--line);
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 18px;
+ transition: border-color 140ms ease, transform 140ms ease;
+ }
+ .asset-card:hover {
+ border-color: var(--accent);
+ transform: translateY(-2px);
+ }
+ .asset-card span {
+ color: var(--accent-2);
+ font-size: 12px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ }
+ .asset-card strong {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: 24px;
+ line-height: 1.15;
+ }
+ .asset-card em {
+ color: var(--muted);
+ font-style: normal;
+ line-height: 1.6;
+ font-size: 14px;
+ }
+ .principle {
+ padding: 28px;
+ border-right: 1px solid var(--line);
+ min-height: 190px;
+ }
+ .principle:last-child { border-right: 0; }
+ .principle h2,
+ .directory-section h2,
+ .resources h2 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: 30px;
+ margin: 0 0 14px;
+ }
+ .principle p {
+ margin: 0;
+ color: var(--muted);
+ line-height: 1.7;
+ }
+ .section-kicker {
+ color: var(--accent-2);
+ font-size: 12px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-bottom: 8px;
+ }
+ .directory-section {
+ margin: 0 0 54px;
+ padding-top: 8px;
+ }
+ .link-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 14px;
+ }
+ .link-card {
+ display: grid;
+ gap: 10px;
+ min-height: 150px;
+ padding: 20px;
+ border: 1px solid var(--line);
+ background: var(--panel);
+ transition: border-color 140ms ease, transform 140ms ease;
+ }
+ .link-card:hover {
+ border-color: var(--accent);
+ transform: translateY(-2px);
+ }
+ .link-card strong {
+ font-size: 18px;
+ line-height: 1.35;
+ }
+ .link-card span {
+ color: var(--muted);
+ line-height: 1.55;
+ overflow-wrap: anywhere;
+ }
+ .link-card .link-host {
+ color: var(--accent);
+ font-size: 13px;
+ font-weight: 800;
+ }
+ .resources {
+ display: grid;
+ grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+ gap: 28px;
+ border-top: 2px solid var(--deep);
+ padding-top: 36px;
+ }
+ .resource-list {
+ display: grid;
+ gap: 12px;
+ }
+ .resource-list a {
+ padding: 16px 18px;
+ background: var(--panel);
+ border: 1px solid var(--line);
+ color: var(--deep);
+ font-weight: 700;
+ }
+ footer {
+ padding: 28px clamp(20px, 5vw, 72px);
+ border-top: 1px solid var(--line);
+ color: var(--muted);
+ display: flex;
+ justify-content: space-between;
+ gap: 16px;
+ flex-wrap: wrap;
+ font-size: 14px;
+ }
+ @media (max-width: 900px) {
+ .hero,
+ .resources {
+ grid-template-columns: 1fr;
+ }
+ .principles,
+ .asset-ledger,
+ .link-grid,
+ .asset-card-grid,
+ .owned-assets-head {
+ grid-template-columns: 1fr;
+ }
+ .ledger-cell {
+ border-right: 0;
+ border-bottom: 1px solid var(--line);
+ }
+ .ledger-cell:last-child { border-bottom: 0; }
+ .principle {
+ border-right: 0;
+ border-bottom: 1px solid var(--line);
+ }
+ .principle:last-child { border-bottom: 0; }
+ .nav { display: none; }
+ }
+ </style>
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "Link Hub",
+ "url": "https://link-hub.org/",
+ "description": "검증된 운영 사이트와 백링크 자료를 정리하는 링크 디렉토리"
+ }
+ </script>
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark">LH</span>
-      <span>Link Hub</span>
-    </a>
-    <nav class="nav" aria-label="주요 탐색">
-      <a href="#directory">디렉토리</a>
-      <a href="#resources">자료실</a>
-      <a href="/sitemap.xml">사이트맵</a>
-    </nav>
-  </header>
+ <header class="topbar">
+ <a class="brand" href="/">
+ <span class="brand-mark">LH</span>
+ <span>Link Hub</span>
+ </a>
+ <nav class="nav" aria-label="주요 탐색">
+ <a href="#directory">디렉토리</a>
+ <a href="#resources">자료실</a>
+ <a href="/sitemap.xml">사이트맵</a>
+ </nav>
+ </header>
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow">verified link directory</div>
-      <h1>검색엔진이 따라갈 수 있는 링크 허브.</h1>
-      <p class="lead">
-        Link Hub는 운영 중인 사이트, 백링크 자료, 사이트맵 접근성을 한 화면에 정리하는
-        디렉토리입니다. 무작위 링크 모음이 아니라 실제 배포 상태와 도메인 연결 상태를
-        기준으로 선별한 네트워크 인덱스입니다.
-      </p>
-    </div>
-    <aside class="proof-panel" aria-label="현재 허브 상태">
-      <strong>36</strong>
-      <span>개 대표 운영 도메인을 큐레이션했습니다. 마지막 갱신일은 2026-07-04입니다.</span>
-    </aside>
-  </section>
+ <section class="hero">
+ <div>
+ <div class="eyebrow">verified link directory</div>
+ <h1>검색엔진이 따라갈 수 있는 링크 허브.</h1>
+ <p class="lead">
+ Link Hub는 운영 중인 사이트, 백링크 자료, 사이트맵 접근성을 한 화면에 정리하는
+ 디렉토리입니다. 무작위 링크 모음이 아니라 실제 배포 상태와 도메인 연결 상태를
+ 기준으로 선별한 네트워크 인덱스입니다.
+ </p>
+ </div>
+ <aside class="proof-panel" aria-label="현재 허브 상태">
+ <strong>36</strong>
+ <span>개 대표 운영 도메인을 큐레이션했습니다. 마지막 갱신일은 2026-07-04입니다.</span>
+ </aside>
+ </section>
 
-  <section class="visual-band" aria-label="운영 자산 지도">
-    <figure>
-      <img src="/assets/linkhub-asset-map.webp" alt="운영 사이트와 도메인 연결 구조를 종이 위에 정리한 링크 허브 자산 지도">
-      <figcaption>
-        Link Hub는 단순 링크 모음이 아니라 보유 도메인, 배포 원본, 검색엔진 접근성, 내부 자료를 한 번에 점검하기 위한
-        운영 자산 지도입니다.
-      </figcaption>
-    </figure>
-  </section>
+ <section class="visual-band" aria-label="운영 자산 지도">
+ <figure>
+ <img src="/assets/linkhub-asset-map.webp" alt="운영 사이트와 도메인 연결 구조를 종이 위에 정리한 링크 허브 자산 지도">
+ <figcaption>
+ Link Hub는 단순 링크 모음이 아니라 보유 도메인, 배포 원본, 검색엔진 접근성, 내부 자료를 한 번에 점검하기 위한
+ 운영 자산 지도입니다.
+ </figcaption>
+ </figure>
+ </section>
 
-  <main>
-    <section class="asset-ledger" aria-label="보유 자산 현황">
-      <div class="ledger-cell">
-        <div class="section-kicker">owned asset ledger</div>
-        <strong>1900</strong>
-        <span>registry에 등록된 전체 관리 사이트입니다. 외부 수동 편입 자산과 자동 생성 자산을 같은 기준으로 추적합니다.</span>
-      </div>
-      <div class="ledger-cell">
-        <div class="section-kicker">custom domains</div>
-        <strong>1202</strong>
-        <span>커스텀 도메인이 연결된 운영 자산입니다. 무료 호스트 주소와 분리해 관리합니다.</span>
-      </div>
-      <div class="ledger-cell">
-        <div class="section-kicker">verified</div>
-        <strong>609</strong>
-        <span>GSC verified 상태로 기록된 검색엔진 소유권 자산입니다.</span>
-      </div>
-      <div class="ledger-cell">
-        <div class="section-kicker">tier map</div>
-        <strong>T0:2 · T1:12 · T2:23 · T3:1863</strong>
-        <span>허브, 전환, 지원, 롱테일 자산을 계층별로 분리해 운영합니다.</span>
-      </div>
-    </section>
+ <main>
+ <section class="asset-ledger" aria-label="보유 자산 현황">
+ <div class="ledger-cell">
+ <div class="section-kicker">owned asset ledger</div>
+ <strong>1900</strong>
+ <span>registry에 등록된 전체 관리 사이트입니다. 외부 수동 편입 자산과 자동 생성 자산을 같은 기준으로 추적합니다.</span>
+ </div>
+ <div class="ledger-cell">
+ <div class="section-kicker">custom domains</div>
+ <strong>1202</strong>
+ <span>커스텀 도메인이 연결된 운영 자산입니다. 무료 호스트 주소와 분리해 관리합니다.</span>
+ </div>
+ <div class="ledger-cell">
+ <div class="section-kicker">verified</div>
+ <strong>609</strong>
+ <span>GSC verified 상태로 기록된 검색엔진 소유권 자산입니다.</span>
+ </div>
+ <div class="ledger-cell">
+ <div class="section-kicker">tier map</div>
+ <strong>T0:2 · T1:12 · T2:23 · T3:1863</strong>
+ <span>허브, 전환, 지원, 롱테일 자산을 계층별로 분리해 운영합니다.</span>
+ </div>
+ </section>
 
-    <section class="principles" aria-label="운영 원칙">
-      <article class="principle">
-        <div class="section-kicker">01</div>
-        <h2>검증된 도메인</h2>
-        <p>무료 호스트 주소가 아니라 커스텀 도메인이 연결된 운영 사이트를 우선 정리합니다.</p>
-      </article>
-      <article class="principle">
-        <div class="section-kicker">02</div>
-        <h2>크롤러 친화성</h2>
-        <p>robots.txt, sitemap.xml, canonical URL을 기준으로 검색엔진이 따라갈 수 있는 구조를 유지합니다.</p>
-      </article>
-      <article class="principle">
-        <div class="section-kicker">03</div>
-        <h2>주제별 분류</h2>
-        <p>업종과 키워드 성격에 따라 마케팅, 생활 정보, 로컬 디렉토리, 전문 자료로 나눕니다.</p>
-      </article>
-    </section>
+ <section class="principles" aria-label="운영 원칙">
+ <article class="principle">
+ <div class="section-kicker">01</div>
+ <h2>검증된 도메인</h2>
+ <p>무료 호스트 주소가 아니라 커스텀 도메인이 연결된 운영 사이트를 우선 정리합니다.</p>
+ </article>
+ <article class="principle">
+ <div class="section-kicker">02</div>
+ <h2>크롤러 친화성</h2>
+ <p>robots.txt, sitemap.xml, canonical URL을 기준으로 검색엔진이 따라갈 수 있는 구조를 유지합니다.</p>
+ </article>
+ <article class="principle">
+ <div class="section-kicker">03</div>
+ <h2>주제별 분류</h2>
+ <p>업종과 키워드 성격에 따라 마케팅, 생활 정보, 로컬 디렉토리, 전문 자료로 나눕니다.</p>
+ </article>
+ </section>
 
-    <section class="owned-assets" aria-label="메인 보유 자산">
-      <div class="owned-assets-head">
-        <div>
-          <div class="section-kicker">main owned assets</div>
-          <h2>Agepo, BPaaS, NamaNavi를 한 허브에서 읽을 수 있게 정리합니다.</h2>
-        </div>
-        <p>
-          Link Hub 루트는 단순히 새 서브도메인을 붙인 목록이 아닙니다. 판매 가능한 프로그램,
-          운영 중인 캠페인, 라이선스 인프라, 커스텀 도메인 자산을 공개 가능한 범위에서 설명하는
-          자산 인덱스입니다.
-        </p>
-      </div>
-      <div class="asset-card-grid">
+ <section class="owned-assets" aria-label="메인 보유 자산">
+ <div class="owned-assets-head">
+ <div>
+ <div class="section-kicker">main owned assets</div>
+ <h2>Agepo, 링크허브 디렉토리 안내, NamaNavi를 한 허브에서 읽을 수 있게 정리합니다.</h2>
+ </div>
+ <p>
+ Link Hub 루트는 단순히 새 서브도메인을 붙인 목록이 아닙니다. 판매 가능한 프로그램,
+ 운영 중인 캠페인, 라이선스 인프라, 커스텀 도메인 자산을 공개 가능한 범위에서 설명하는
+ 자산 인덱스입니다.
+ </p>
+ </div>
+ <div class="asset-card-grid">
 
-          <a class="asset-card" href="/posts/agepo-bpaas-operating-system.html">
-            <span>owned asset / agepo</span>
-            <strong>Agepo와 BPaaS 운영 시스템: 검색 자산을 관리하는 방식</strong>
-            <em>Agepo 캠페인이 BPaaS의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.</em>
-          </a>
-          <a class="asset-card" href="/posts/namanavi-license-infra.html">
-            <span>owned asset / namanavi</span>
-            <strong>NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</strong>
-            <em>NamaNavi가 BPaaS 판매와 운영에서 라이선스, 계정, 다운로드 흐름의 기준점으로 쓰이는 이유를 정리합니다.</em>
-          </a>
-          <a class="asset-card" href="/posts/linkhub-owned-asset-map.html">
-            <span>owned asset / link hub</span>
-            <strong>Link Hub 자산 지도: 도메인, 사이트맵, 검색 접근성의 연결</strong>
-            <em>Link Hub가 커스텀 도메인과 사이트맵, canonical, robots 정책을 묶어 운영 자산 지도로 쓰이는 방식을 설명합니다.</em>
-          </a>
-          <a class="asset-card" href="/posts/campaign-registry-link-graph.html">
-            <span>owned asset / operations</span>
-            <strong>캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</strong>
-            <em>외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 BPaaS 운영 원칙입니다.</em>
-          </a>
-      </div>
-    </section>
+ <a class="asset-card" href="/posts/agepo-링크허브 디렉토리 안내-operating-system.html">
+ <span>owned asset / agepo</span>
+ <strong>Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식</strong>
+ <em>Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.</em>
+ </a>
+ <a class="asset-card" href="/posts/namanavi-license-infra.html">
+ <span>owned asset / namanavi</span>
+ <strong>NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</strong>
+ <em>NamaNavi가 링크허브 디렉토리 안내 판매와 운영에서 라이선스, 계정, 다운로드 흐름의 기준점으로 쓰이는 이유를 정리합니다.</em>
+ </a>
+ <a class="asset-card" href="/posts/linkhub-owned-asset-map.html">
+ <span>owned asset / link hub</span>
+ <strong>Link Hub 자산 지도: 도메인, 사이트맵, 검색 접근성의 연결</strong>
+ <em>Link Hub가 커스텀 도메인과 사이트맵, canonical, robots 정책을 묶어 운영 자산 지도로 쓰이는 방식을 설명합니다.</em>
+ </a>
+ <a class="asset-card" href="/posts/campaign-registry-link-graph.html">
+ <span>owned asset / operations</span>
+ <strong>캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</strong>
+ <em>외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.</em>
+ </a>
+ </div>
+ </section>
 
-    <div id="directory">
+ <div id="directory">
 
-      <section class="directory-section" aria-labelledby="cat-마케팅 자동화">
-        <div class="section-kicker">curated index</div>
-        <h2 id="cat-마케팅 자동화">마케팅 자동화</h2>
-        <div class="link-grid">
-          
-          <a class="link-card" href="https://pbn-builder.xyz/" rel="noopener">
-            <span class="link-host">pbn-builder.xyz</span>
-            <strong>PBN 빌더 자동 백링크 프로그램 분양</strong>
-            <span>PBN 자동화 솔루션 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://ishikyujin.space/" rel="noopener">
-            <span class="link-host">ishikyujin.space</span>
-            <strong>구글 알고리즘 감점 치료 및 백링크 수술실</strong>
-            <span>검색엔진 응급수술 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://water-server.store/" rel="noopener">
-            <span class="link-host">water-server.store</span>
-            <strong>마르지 않는 1급수 백링크 주스 공급 서비스</strong>
-            <span>콘텐츠 급수 정화 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://program-school.online/" rel="noopener">
-            <span class="link-host">program-school.online</span>
-            <strong>4-에이전트 루프 자동화 프로그램 코딩 스쿨</strong>
-            <span>무인 마케팅 스쿨 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://seongnam-dev-blog.node-link.shop/" rel="noopener">
-            <span class="link-host">seongnam-dev-blog.node-link.shop</span>
-            <strong>성남 프로그램 개발 마케팅</strong>
-            <span>성남 · 프로그램 개발 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://daegu-online-marketing.node-link.shop/" rel="noopener">
-            <span class="link-host">daegu-online-marketing.node-link.shop</span>
-            <strong>대구 SEO 마케팅 업체</strong>
-            <span>대구 · SEO 마케팅 · Tier 3</span>
-          </a>
-        </div>
-      </section>
+ <section class="directory-section" aria-labelledby="cat-마케팅 자동화">
+ <div class="section-kicker">curated index</div>
+ <h2 id="cat-마케팅 자동화">마케팅 자동화</h2>
+ <div class="link-grid">
+ 
+ <a class="link-card" href="https://pbn-builder.xyz/" rel="noopener">
+ <span class="link-host">pbn-builder.xyz</span>
+ <strong>PBN 빌더 자동 백링크 프로그램 분양</strong>
+ <span>PBN 자동화 솔루션 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://ishikyujin.space/" rel="noopener">
+ <span class="link-host">ishikyujin.space</span>
+ <strong>구글 알고리즘 감점 치료 및 백링크 수술실</strong>
+ <span>검색엔진 응급수술 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://water-server.store/" rel="noopener">
+ <span class="link-host">water-server.store</span>
+ <strong>마르지 않는 1급수 백링크 주스 공급 서비스</strong>
+ <span>콘텐츠 급수 정화 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://program-school.online/" rel="noopener">
+ <span class="link-host">program-school.online</span>
+ <strong>4-에이전트 루프 자동화 프로그램 코딩 스쿨</strong>
+ <span>무인 마케팅 스쿨 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://seongnam-dev-blog.node-link.shop/" rel="noopener">
+ <span class="link-host">seongnam-dev-blog.node-link.shop</span>
+ <strong>성남 프로그램 개발 마케팅</strong>
+ <span>성남 · 프로그램 개발 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://daegu-online-marketing.node-link.shop/" rel="noopener">
+ <span class="link-host">daegu-online-marketing.node-link.shop</span>
+ <strong>대구 SEO 마케팅 업체</strong>
+ <span>대구 · SEO 마케팅 · Tier 3</span>
+ </a>
+ </div>
+ </section>
 
-      <section class="directory-section" aria-labelledby="cat-생활 정보">
-        <div class="section-kicker">curated index</div>
-        <h2 id="cat-생활 정보">생활 정보</h2>
-        <div class="link-grid">
-          
-          <a class="link-card" href="https://hwagogshirts.com/" rel="noopener">
-            <span class="link-host">hwagogshirts.com</span>
-            <strong>마포 홍대입구 럭셔리 셔츠룸 리뷰</strong>
-            <span>마포 · 셔츠룸 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://hwagogshirtsroom.com/" rel="noopener">
-            <span class="link-host">hwagogshirtsroom.com</span>
-            <strong>마포/합정 비즈니스 셔츠룸 가이드</strong>
-            <span>마포 · 셔츠룸 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://maphoshirts.com/" rel="noopener">
-            <span class="link-host">maphoshirts.com</span>
-            <strong>마포 셔츠룸 가격 비교 | 투명 정찰제 데이터 분석</strong>
-            <span>마포 · 셔츠룸/비교 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://shirtsroom.site/" rel="noopener">
-            <span class="link-host">shirtsroom.site</span>
-            <strong>마포 셔츠룸 가격 투명성 비교</strong>
-            <span>마포 · 셔츠룸 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://mens-esthe.space/" rel="noopener">
-            <span class="link-host">mens-esthe.space</span>
-            <strong>마포 럭셔리 단체 가라오케 예약 가이드</strong>
-            <span>VIP 단체 모임 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://maphoshirts.live/" rel="noopener">
-            <span class="link-host">maphoshirts.live</span>
-            <strong>마포 홍대 단체 가라오케 예약 가이드 | 합정 가라오케 정보</strong>
-            <span>마포 · 가라오케/VIP · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://aga-uhake.space/" rel="noopener">
-            <span class="link-host">aga-uhake.space</span>
-            <strong>도메인 지수 탈모 방지 및 앵커 텍스트 이식 가이드</strong>
-            <span>지수 성장 클리닉 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://banpo-massage-compare.node-link.shop/" rel="noopener">
-            <span class="link-host">banpo-massage-compare.node-link.shop</span>
-            <strong>반포 마사지 가격비교</strong>
-            <span>반포 · 마사지 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://hapjeong-song-spot.node-link.shop/" rel="noopener">
-            <span class="link-host">hapjeong-song-spot.node-link.shop</span>
-            <strong>합정 클럽 비교</strong>
-            <span>합정 · 클럽 · Tier 3</span>
-          </a>
-        </div>
-      </section>
+ <section class="directory-section" aria-labelledby="cat-생활 정보">
+ <div class="section-kicker">curated index</div>
+ <h2 id="cat-생활 정보">생활 정보</h2>
+ <div class="link-grid">
+ 
+ <a class="link-card" href="https://hwagogshirts.com/" rel="noopener">
+ <span class="link-host">hwagogshirts.com</span>
+ <strong>마포 홍대입구 럭셔리 셔츠룸 리뷰</strong>
+ <span>마포 · 셔츠룸 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://hwagogshirtsroom.com/" rel="noopener">
+ <span class="link-host">hwagogshirtsroom.com</span>
+ <strong>마포/합정 비즈니스 셔츠룸 가이드</strong>
+ <span>마포 · 셔츠룸 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://maphoshirts.com/" rel="noopener">
+ <span class="link-host">maphoshirts.com</span>
+ <strong>마포 셔츠룸 가격 비교 | 투명 정찰제 데이터 분석</strong>
+ <span>마포 · 셔츠룸/비교 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://shirtsroom.site/" rel="noopener">
+ <span class="link-host">shirtsroom.site</span>
+ <strong>마포 셔츠룸 가격 투명성 비교</strong>
+ <span>마포 · 셔츠룸 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://mens-esthe.space/" rel="noopener">
+ <span class="link-host">mens-esthe.space</span>
+ <strong>마포 럭셔리 단체 가라오케 예약 가이드</strong>
+ <span>VIP 단체 모임 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://maphoshirts.live/" rel="noopener">
+ <span class="link-host">maphoshirts.live</span>
+ <strong>마포 홍대 단체 가라오케 예약 가이드 | 합정 가라오케 정보</strong>
+ <span>마포 · 가라오케/VIP · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://aga-uhake.space/" rel="noopener">
+ <span class="link-host">aga-uhake.space</span>
+ <strong>도메인 지수 탈모 방지 및 앵커 텍스트 이식 가이드</strong>
+ <span>지수 성장 클리닉 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://banpo-massage-compare.node-link.shop/" rel="noopener">
+ <span class="link-host">banpo-massage-compare.node-link.shop</span>
+ <strong>반포 마사지 가격비교</strong>
+ <span>반포 · 마사지 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://hapjeong-song-spot.node-link.shop/" rel="noopener">
+ <span class="link-host">hapjeong-song-spot.node-link.shop</span>
+ <strong>합정 클럽 비교</strong>
+ <span>합정 · 클럽 · Tier 3</span>
+ </a>
+ </div>
+ </section>
 
-      <section class="directory-section" aria-labelledby="cat-로컬 디렉토리">
-        <div class="section-kicker">curated index</div>
-        <h2 id="cat-로컬 디렉토리">로컬 디렉토리</h2>
-        <div class="link-grid">
-          
-          <a class="link-card" href="https://maphoshirts.xyz/" rel="noopener">
-            <span class="link-host">maphoshirts.xyz</span>
-            <strong>마포 홍대 셔츠룸 단체 부킹 | 기업 시간제 전문 예약</strong>
-            <span>마포 · 셔츠룸/부킹 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://shirtsroom.website/" rel="noopener">
-            <span class="link-host">shirtsroom.website</span>
-            <strong>마포 홍대 셔츠룸 실시간 단체 부킹</strong>
-            <span>마포 · 셔츠룸 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://shirtsroom.shop/" rel="noopener">
-            <span class="link-host">shirtsroom.shop</span>
-            <strong>마포 셔츠룸 대표 실장 견적 테이블</strong>
-            <span>마포 · 셔츠룸 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://mr-footmassage.com/" rel="noopener">
-            <span class="link-host">mr-footmassage.com</span>
-            <strong>동대문 풋쌤 마사지 테라피</strong>
-            <span>동대문 · 마사지 · Tier 1</span>
-          </a>
-          <a class="link-card" href="https://maphoshirts.today/" rel="noopener">
-            <span class="link-host">maphoshirts.today</span>
-            <strong>셔츠룸 예약</strong>
-            <span>셔츠룸 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://maphoshirts.space/" rel="noopener">
-            <span class="link-host">maphoshirts.space</span>
-            <strong>셔츠룸 사이트</strong>
-            <span>셔츠룸 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://euljiro-club-review.node-link.shop/" rel="noopener">
-            <span class="link-host">euljiro-club-review.node-link.shop</span>
-            <strong>을지로 클럽 솔직후기</strong>
-            <span>을지로 · 클럽 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://sangam-coin-song.node-link.shop/" rel="noopener">
-            <span class="link-host">sangam-coin-song.node-link.shop</span>
-            <strong>상암 코인노래방 후기</strong>
-            <span>상암 · 코인노래방 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://sangsu-night-guide.link-hub.org/" rel="noopener">
-            <span class="link-host">sangsu-night-guide.link-hub.org</span>
-            <strong>상수 유흥 추천정보</strong>
-            <span>상수 · 유흥 · Tier 3</span>
-          </a>
-        </div>
-      </section>
+ <section class="directory-section" aria-labelledby="cat-로컬 디렉토리">
+ <div class="section-kicker">curated index</div>
+ <h2 id="cat-로컬 디렉토리">로컬 디렉토리</h2>
+ <div class="link-grid">
+ 
+ <a class="link-card" href="https://maphoshirts.xyz/" rel="noopener">
+ <span class="link-host">maphoshirts.xyz</span>
+ <strong>마포 홍대 셔츠룸 단체 부킹 | 기업 시간제 전문 예약</strong>
+ <span>마포 · 셔츠룸/부킹 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://shirtsroom.website/" rel="noopener">
+ <span class="link-host">shirtsroom.website</span>
+ <strong>마포 홍대 셔츠룸 실시간 단체 부킹</strong>
+ <span>마포 · 셔츠룸 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://shirtsroom.shop/" rel="noopener">
+ <span class="link-host">shirtsroom.shop</span>
+ <strong>마포 셔츠룸 대표 실장 견적 테이블</strong>
+ <span>마포 · 셔츠룸 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://mr-footmassage.com/" rel="noopener">
+ <span class="link-host">mr-footmassage.com</span>
+ <strong>동대문 풋쌤 마사지 테라피</strong>
+ <span>동대문 · 마사지 · Tier 1</span>
+ </a>
+ <a class="link-card" href="https://maphoshirts.today/" rel="noopener">
+ <span class="link-host">maphoshirts.today</span>
+ <strong>셔츠룸 예약</strong>
+ <span>셔츠룸 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://maphoshirts.space/" rel="noopener">
+ <span class="link-host">maphoshirts.space</span>
+ <strong>셔츠룸 사이트</strong>
+ <span>셔츠룸 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://euljiro-club-review.node-link.shop/" rel="noopener">
+ <span class="link-host">euljiro-club-review.node-link.shop</span>
+ <strong>을지로 클럽 솔직후기</strong>
+ <span>을지로 · 클럽 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://sangam-coin-song.node-link.shop/" rel="noopener">
+ <span class="link-host">sangam-coin-song.node-link.shop</span>
+ <strong>상암 코인노래방 후기</strong>
+ <span>상암 · 코인노래방 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://sangsu-night-guide.link-hub.org/" rel="noopener">
+ <span class="link-host">sangsu-night-guide.link-hub.org</span>
+ <strong>상수 유흥 추천정보</strong>
+ <span>상수 · 유흥 · Tier 3</span>
+ </a>
+ </div>
+ </section>
 
-      <section class="directory-section" aria-labelledby="cat-전문 자료">
-        <div class="section-kicker">curated index</div>
-        <h2 id="cat-전문 자료">전문 자료</h2>
-        <div class="link-grid">
-          
-          <a class="link-card" href="https://nurse-kyujin.online/" rel="noopener">
-            <span class="link-host">nurse-kyujin.online</span>
-            <strong>구글 봇 정밀 검진 및 크롤 버짓 밀착 간호</strong>
-            <span>크롤러 케어 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://aga-clinic.space/" rel="noopener">
-            <span class="link-host">aga-clinic.space</span>
-            <strong>구글 신뢰 지수 모발이식 솔루션</strong>
-            <span>도메인 파워 증폭 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://fx-torihiki.space/" rel="noopener">
-            <span class="link-host">fx-torihiki.space</span>
-            <strong>구글 틈새 키워드 트래픽 외환 거래 전략</strong>
-            <span>트래픽 차익 투자 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://hikari-fiber.store/" rel="noopener">
-            <span class="link-host">hikari-fiber.store</span>
-            <strong>구글 인덱싱 속도 초고속 광회선 대역폭 최적화</strong>
-            <span>크롤 가속화 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://card-hakkoku.store/" rel="noopener">
-            <span class="link-host">card-hakkoku.store</span>
-            <strong>구글 알고리즘 고신용 도메인 보증 카드 발급</strong>
-            <span>도메인 신용 한도 · Tier 2</span>
-          </a>
-          <a class="link-card" href="https://seoul-site-builder.node-link.shop/" rel="noopener">
-            <span class="link-host">seoul-site-builder.node-link.shop</span>
-            <strong>서울 홈페이지 제작 업체</strong>
-            <span>서울 · 홈페이지 제작 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://yeouido-search-tip.node-link.shop/" rel="noopener">
-            <span class="link-host">yeouido-search-tip.node-link.shop</span>
-            <strong>여의도 검색 최적화 비용</strong>
-            <span>여의도 · 검색 최적화 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://ikebukuro-stay-guide.node-link.shop/" rel="noopener">
-            <span class="link-host">ikebukuro-stay-guide.node-link.shop</span>
-            <strong>Ikebukuro hotel 안내</strong>
-            <span>Ikebukuro · 정보 · Tier 3</span>
-          </a>
-          <a class="link-card" href="https://gasan-dev-trend.node-link.shop/" rel="noopener">
-            <span class="link-host">gasan-dev-trend.node-link.shop</span>
-            <strong>가산 프로그램 개발 추천</strong>
-            <span>가산 · 프로그램 개발 · Tier 3</span>
-          </a>
-        </div>
-      </section>
-    </div>
+ <section class="directory-section" aria-labelledby="cat-전문 자료">
+ <div class="section-kicker">curated index</div>
+ <h2 id="cat-전문 자료">전문 자료</h2>
+ <div class="link-grid">
+ 
+ <a class="link-card" href="https://nurse-kyujin.online/" rel="noopener">
+ <span class="link-host">nurse-kyujin.online</span>
+ <strong>구글 봇 정밀 검진 및 크롤 버짓 밀착 간호</strong>
+ <span>크롤러 케어 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://aga-clinic.space/" rel="noopener">
+ <span class="link-host">aga-clinic.space</span>
+ <strong>구글 신뢰 지수 모발이식 솔루션</strong>
+ <span>도메인 파워 증폭 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://fx-torihiki.space/" rel="noopener">
+ <span class="link-host">fx-torihiki.space</span>
+ <strong>구글 틈새 키워드 트래픽 외환 거래 전략</strong>
+ <span>트래픽 차익 투자 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://hikari-fiber.store/" rel="noopener">
+ <span class="link-host">hikari-fiber.store</span>
+ <strong>구글 인덱싱 속도 초고속 광회선 대역폭 최적화</strong>
+ <span>크롤 가속화 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://card-hakkoku.store/" rel="noopener">
+ <span class="link-host">card-hakkoku.store</span>
+ <strong>구글 알고리즘 고신용 도메인 보증 카드 발급</strong>
+ <span>도메인 신용 한도 · Tier 2</span>
+ </a>
+ <a class="link-card" href="https://seoul-site-builder.node-link.shop/" rel="noopener">
+ <span class="link-host">seoul-site-builder.node-link.shop</span>
+ <strong>서울 홈페이지 제작 업체</strong>
+ <span>서울 · 홈페이지 제작 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://yeouido-search-tip.node-link.shop/" rel="noopener">
+ <span class="link-host">yeouido-search-tip.node-link.shop</span>
+ <strong>여의도 검색 최적화 비용</strong>
+ <span>여의도 · 검색 최적화 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://ikebukuro-stay-guide.node-link.shop/" rel="noopener">
+ <span class="link-host">ikebukuro-stay-guide.node-link.shop</span>
+ <strong>Ikebukuro hotel 안내</strong>
+ <span>Ikebukuro · 정보 · Tier 3</span>
+ </a>
+ <a class="link-card" href="https://gasan-dev-trend.node-link.shop/" rel="noopener">
+ <span class="link-host">gasan-dev-trend.node-link.shop</span>
+ <strong>가산 프로그램 개발 추천</strong>
+ <span>가산 · 프로그램 개발 · Tier 3</span>
+ </a>
+ </div>
+ </section>
+ </div>
 
-    <section id="resources" class="resources">
-      <div>
-        <div class="section-kicker">reference archive</div>
-        <h2>백링크 운영 자료</h2>
-        <p class="lead">
-          아래 문서는 링크 구조, 캐싱, 분산 노드, 해시 기반 다양화처럼 허브 운영에 필요한
-          기술 자료를 정리한 내부 공개 아카이브입니다.
-        </p>
-      </div>
-      <div class="resource-list">
-        <a href="/posts/agepo-bpaas-operating-system.html">Agepo와 BPaaS 운영 시스템: 검색 자산을 관리하는 방식</a>
-        <a href="/posts/namanavi-license-infra.html">NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</a>
-        <a href="/posts/linkhub-owned-asset-map.html">Link Hub 자산 지도: 도메인, 사이트맵, 검색 접근성의 연결</a>
-        <a href="/posts/campaign-registry-link-graph.html">캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</a>
-        <a href="/posts/juice-1.html">검색 노출 최적화와 백링크 설계 매뉴얼</a>
-        <a href="/posts/juice-2.html">네트워크 자동화와 가치 연결 알고리즘 리포트</a>
-        <a href="/posts/normal-1.html">SaaS 아키텍처와 멀티테넌시 설계 노트</a>
-        <a href="/posts/normal-2.html">웹 캐싱과 분산 엣지 컴퓨팅 지형도</a>
-        <a href="/posts/normal-3.html">FNV-1a 해싱과 다양성 시드 해설</a>
-      </div>
-    </section>
-  </main>
+ <section id="resources" class="resources">
+ <div>
+ <div class="section-kicker">reference archive</div>
+ <h2>백링크 운영 자료</h2>
+ <p class="lead">
+ 아래 문서는 링크 구조, 캐싱, 분산 노드, 해시 기반 다양화처럼 허브 운영에 필요한
+ 기술 자료를 정리한 내부 공개 아카이브입니다.
+ </p>
+ </div>
+ <div class="resource-list">
+ <a href="/posts/agepo-링크허브 디렉토리 안내-operating-system.html">Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식</a>
+ <a href="/posts/namanavi-license-infra.html">NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</a>
+ <a href="/posts/linkhub-owned-asset-map.html">Link Hub 자산 지도: 도메인, 사이트맵, 검색 접근성의 연결</a>
+ <a href="/posts/campaign-registry-link-graph.html">캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</a>
+ <a href="/posts/juice-1.html">검색 노출 최적화와 백링크 설계 매뉴얼</a>
+ <a href="/posts/juice-2.html">네트워크 자동화와 가치 연결 알고리즘 리포트</a>
+ <a href="/posts/normal-1.html">SaaS 아키텍처와 멀티테넌시 설계 노트</a>
+ <a href="/posts/normal-2.html">웹 캐싱과 분산 엣지 컴퓨팅 지형도</a>
+ <a href="/posts/normal-3.html">FNV-1a 해싱과 다양성 시드 해설</a>
+ </div>
+ </section>
+ </main>
 
-  <footer>
-    <span>© 2026 Link Hub. Curated directory for reachable domains.</span>
-    <span>Canonical: https://link-hub.org/</span>
-  </footer>
+ <footer>
+ <span>© 2026 Link Hub. Curated directory for reachable domains.</span>
+ <span>Canonical: https://link-hub.org/</span>
+ </footer>
 </body>
 </html>
