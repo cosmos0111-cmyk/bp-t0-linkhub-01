@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 · t0-linkhub-01</title>
+  <meta name="description" content="t0-linkhub-01에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://link-hub.org/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ :root {
+ color-scheme: light;
+ --ink: #171717;
+ --muted: #66645f;
+ --line: #d9d4c8;
+ --paper: #f7f4ec;
+ --panel: #ffffff;
+ --accent: #0f6f68;
+ --accent-2: #b84a2f;
+ --deep: #1f2a2e;
+ font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+ }
+ * { box-sizing: border-box; }
+ body {
+ margin: 0;
+ background: var(--paper);
+ color: var(--ink);
+ letter-spacing: 0;
+ }
+ a { color: inherit; text-decoration: none; }
+ .topbar {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 22px clamp(20px, 5vw, 72px);
+ border-bottom: 1px solid var(--line);
+ background: rgba(247, 244, 236, 0.94);
+ position: sticky;
+ top: 0;
+ z-index: 3;
+ }
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ font-weight: 800;
+ font-size: 17px;
+ }
+ .brand-mark {
+ width: 30px;
+ height: 30px;
+ border: 2px solid var(--deep);
+ display: grid;
+ place-items: center;
+ font-size: 14px;
+ color: var(--accent);
+ background: var(--panel);
+ }
+ .nav {
+ display: flex;
+ gap: 22px;
+ color: var(--muted);
+ font-size: 14px;
+ }
+ .hero {
+ display: grid;
+ grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+ gap: clamp(28px, 5vw, 70px);
+ padding: clamp(54px, 8vw, 104px) clamp(20px, 5vw, 72px) 44px;
+ border-bottom: 1px solid var(--line);
+ }
+ .eyebrow {
+ color: var(--accent);
+ text-transform: uppercase;
+ font-size: 12px;
+ font-weight: 800;
+ letter-spacing: 0.12em;
+ margin-bottom: 18px;
+ }
+ h1 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: clamp(42px, 7vw, 92px);
+ line-height: 0.95;
+ margin: 0 0 24px;
+ max-width: 850px;
+ }
+ .lead {
+ font-size: clamp(17px, 2vw, 21px);
+ color: #45413b;
+ line-height: 1.75;
+ max-width: 760px;
+ margin: 0;
+ }
+ .proof-panel {
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ padding: 24px;
+ align-self: end;
+ box-shadow: 8px 8px 0 var(--deep);
+ }
+ .proof-panel strong {
+ display: block;
+ font-size: 38px;
+ line-height: 1;
+ margin-bottom: 8px;
+ }
+ .proof-panel span {
+ color: var(--muted);
+ line-height: 1.6;
+ }
+ .visual-band {
+ padding: 0 clamp(20px, 5vw, 72px) 54px;
+ border-bottom: 1px solid var(--line);
+ }
+ .visual-band figure {
+ margin: 0;
+ display: grid;
+ gap: 12px;
+ }
+ .visual-band img {
+ width: 100%;
+ display: block;
+ max-height: 560px;
+ object-fit: cover;
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ }
+ .visual-band figcaption {
+ color: var(--muted);
+ font-size: 13px;
+ line-height: 1.6;
+ }
+ main {
+ padding: 46px clamp(20px, 5vw, 72px) 80px;
+ }
+ .asset-ledger {
+ display: grid;
+ grid-template-columns: 1.2fr repeat(3, minmax(0, 0.7fr));
+ gap: 0;
+ border: 1px solid var(--deep);
+ background: var(--panel);
+ margin-bottom: 50px;
+ }
+ .ledger-cell {
+ padding: 24px;
+ border-right: 1px solid var(--line);
+ min-height: 140px;
+ }
+ .ledger-cell:last-child { border-right: 0; }
+ .ledger-cell strong {
+ display: block;
+ font-size: clamp(28px, 4vw, 48px);
+ line-height: 1;
+ margin: 8px 0 10px;
+ font-family: Georgia, "Times New Roman", serif;
+ }
+ .ledger-cell span {
+ color: var(--muted);
+ line-height: 1.6;
+ font-size: 14px;
+ }
+ .principles {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ border: 1px solid var(--line);
+ background: var(--panel);
+ margin-bottom: 50px;
+ }
+ .owned-assets {
+ margin-bottom: 54px;
+ border-top: 2px solid var(--deep);
+ padding-top: 32px;
+ }
+ .owned-assets-head {
+ display: grid;
+ grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+ gap: 28px;
+ align-items: end;
+ margin-bottom: 20px;
+ }
+ .owned-assets-head h2 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: clamp(34px, 5vw, 58px);
+ line-height: 1;
+ margin: 0;
+ }
+ .owned-assets-head p {
+ color: var(--muted);
+ line-height: 1.75;
+ margin: 0;
+ font-size: 17px;
+ }
+ .asset-card-grid {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 14px;
+ }
+ .asset-card {
+ min-height: 230px;
+ padding: 20px;
+ background: var(--panel);
+ border: 1px solid var(--line);
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 18px;
+ transition: border-color 140ms ease, transform 140ms ease;
+ }
+ .asset-card:hover {
+ border-color: var(--accent);
+ transform: translateY(-2px);
+ }
+ .asset-card span {
+ color: var(--accent-2);
+ font-size: 12px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ }
+ .asset-card strong {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: 24px;
+ line-height: 1.15;
+ }
+ .asset-card em {
+ color: var(--muted);
+ font-style: normal;
+ line-height: 1.6;
+ font-size: 14px;
+ }
+ .principle {
+ padding: 28px;
+ border-right: 1px solid var(--line);
+ min-height: 190px;
+ }
+ .principle:last-child { border-right: 0; }
+ .principle h2,
+ .directory-section h2,
+ .resources h2 {
+ font-family: Georgia, "Times New Roman", serif;
+ font-size: 30px;
+ margin: 0 0 14px;
+ }
+ .principle p {
+ margin: 0;
+ color: var(--muted);
+ line-height: 1.7;
+ }
+ .section-kicker {
+ color: var(--accent-2);
+ font-size: 12px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ margin-bottom: 8px;
+ }
+ .directory-section {
+ margin: 0 0 54px;
+ padding-top: 8px;
+ }
+ .link-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 14px;
+ }
+ .link-card {
+ display: grid;
+ gap: 10px;
+ min-height: 150px;
+ padding: 20px;
+ border: 1px solid var(--line);
+ background: var(--panel);
+ transition: border-color 140ms ease, transform 140ms ease;
+ }
+ .link-card:hover {
+ border-color: var(--accent);
+ transform: translateY(-2px);
+ }
+ .link-card strong {
+ font-size: 18px;
+ line-height: 1.35;
+ }
+ .link-card span {
+ color: var(--muted);
+ line-height: 1.55;
+ overflow-wrap: anywhere;
+ }
+ .link-card .link-host {
+ color: var(--accent);
+ font-size: 13px;
+ font-weight: 800;
+ }
+ .resources {
+ display: grid;
+ grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+ gap: 28px;
+ border-top: 2px solid var(--deep);
+ padding-top: 36px;
+ }
+ .resource-list {
+ display: grid;
+ gap: 12px;
+ }
+ .resource-list a {
+ padding: 16px 18px;
+ background: var(--panel);
+ border: 1px solid var(--line);
+ color: var(--deep);
+ font-weight: 700;
+ }
+ footer {
+ padding: 28px clamp(20px, 5vw, 72px);
+ border-top: 1px solid var(--line);
+ color: var(--muted);
+ display: flex;
+ justify-content: space-between;
+ gap: 16px;
+ flex-wrap: wrap;
+ font-size: 14px;
+ }
+ @media (max-width: 900px) {
+ .hero,
+ .resources {
+ grid-template-columns: 1fr;
+ }
+ .principles,
+ .asset-ledger,
+ .link-grid,
+ .asset-card-grid,
+ .owned-assets-head {
+ grid-template-columns: 1fr;
+ }
+ .ledger-cell {
+ border-right: 0;
+ border-bottom: 1px solid var(--line);
+ }
+ .ledger-cell:last-child { border-bottom: 0; }
+ .principle {
+ border-right: 0;
+ border-bottom: 1px solid var(--line);
+ }
+ .principle:last-child { border-bottom: 0; }
+ .nav { display: none; }
+ }
+ </style>
+  <meta property="og:title" content="글 목록 · t0-linkhub-01">
+  <meta property="og:description" content="t0-linkhub-01에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://link-hub.org/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+ <a class="brand" href="/">
+ <span class="brand-mark">LH</span>
+ <span>Link Hub</span>
+ </a>
+ <nav class="nav" aria-label="주요 탐색">
+ <a href="#directory">디렉토리</a>
+ <a href="#resources">자료실</a>
+ <a href="/sitemap.xml">사이트맵</a>
+ </nav>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 9개</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/agepo-bpaas-operating-system.html">Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식</a>
+        <p class="post-item__summary">Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/campaign-registry-link-graph.html">캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</a>
+        <p class="post-item__summary">외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-1.html">백링크 허브 사이트 등록 전에 확인할 주스 링크 전략</a>
+        <p class="post-item__summary">처음 방문자라면 더더욱 알아야 할 링크 주스의 실체, 그리고 조건별로 갈리는 선택 기준</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-2.html">백링크 허브 사이트 등록 링크 디렉토리</a>
+        <p class="post-item__summary">백링크 허브 사이트 등록 링크 디렉토리는 웹사이트를 홍보하고 백링크를 얻는 데 도움이 되는 사이트들의 모음입니다. 이러한 사이트들은 웹사이트의 가시성을 높이고 검색 엔진 최적화를 개선하는 데 도움이</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/linkhub-owned-asset-map.html">Link Hub 자산 지도: 도메인, 사이트맵, 검색 접근성의 연결</a>
+        <p class="post-item__summary">Link Hub가 커스텀 도메인과 사이트맵, canonical, robots 정책을 묶어 운영 자산 지도로 쓰이는 방식을 설명합니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/namanavi-license-infra.html">NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</a>
+        <p class="post-item__summary">NamaNavi가 링크허브 디렉토리 안내 판매와 운영에서 라이선스, 계정, 다운로드 흐름의 기준점으로 쓰이는 이유를 정리합니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-1.html">SaaS 아키텍처의 미래와 멀티테넌시(Multi</a>
+        <p class="post-item__summary">현대 비즈니스를 지탱하는 강력한 주춧돌 중 하나는 소프트웨어를 서비스 형태로 구독 및 소비하는 SaaS(Software as a Service) 아키텍처입니다. 하나의 거대한 클라우드 자원 인프라 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-2.html">웹 캐싱 시스템의 기하학적 매핑과 분산 엣지 컴퓨팅의 지형도</a>
+        <p class="post-item__summary">인터넷의 트래픽 흐름이 폭발적으로 급증할 때, 전 세계의 수많은 오리진 서버(Origin Servers)가 과부하로 쓰러지는 것을 방지하고 최상의 웹 반응 속도를 유지해 주는 핵심 인프라는 분산 캐</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-3.html">FNV</a>
+        <p class="post-item__summary">수많은 문자열과 텍스트 정보들을 고유한 정수 지문 값으로 수렴하여 빠른 탐색과 중복 배제를 보장해 주는 해싱 알고리즘은 현대 웹 검색 인프라의 묵직한 심장부입니다. 그중에서도 Fowler-Noll-</p>
+      </li>
+      </ul>
+
+    </main>
+  </div>
+</body>
+</html>
