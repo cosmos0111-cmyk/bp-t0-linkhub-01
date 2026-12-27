@@ -1,201 +1,79 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식 | Link Hub</title>
- <meta name="description" content="Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.">
- <meta name="robots" content="index,follow,max-image-preview:large">
- <link rel="canonical" href="https://link-hub.org/posts/agepo-bpaas-operating-system.html">
- <link rel="icon" type="image/svg+xml" href="/favicon.svg">
- <meta property="og:type" content="article">
- <meta property="og:title" content="Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식 | Link Hub">
- <meta property="og:description" content="Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.">
- <meta property="og:url" content="https://link-hub.org/posts/agepo-bpaas-operating-system.html">
- <meta property="og:image" content="https://link-hub.org/og-image.svg">
- <style>
- :root {
- color-scheme: light;
- --ink: #171717;
- --muted: #66645f;
- --line: #d9d4c8;
- --paper: #f7f4ec;
- --panel: #ffffff;
- --accent: #0f6f68;
- --accent-2: #b84a2f;
- --deep: #1f2a2e;
- font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
- }
- * { box-sizing: border-box; }
- body {
- margin: 0;
- background: var(--paper);
- color: var(--ink);
- letter-spacing: 0;
- }
- a { color: inherit; text-decoration: none; }
- .topbar {
- display: flex;
- justify-content: space-between;
- align-items: center;
- padding: 22px clamp(20px, 5vw, 72px);
- border-bottom: 1px solid var(--line);
- background: rgba(247, 244, 236, 0.94);
- }
- .brand {
- display: flex;
- align-items: center;
- gap: 12px;
- font-weight: 800;
- font-size: 17px;
- }
- .brand-mark {
- width: 30px;
- height: 30px;
- border: 2px solid var(--deep);
- display: grid;
- place-items: center;
- font-size: 14px;
- color: var(--accent);
- background: var(--panel);
- }
- article {
- display: grid;
- grid-template-columns: minmax(220px, 0.42fr) minmax(0, 0.9fr);
- gap: clamp(28px, 5vw, 72px);
- padding: clamp(46px, 7vw, 92px) clamp(20px, 5vw, 72px) 80px;
- }
- .meta {
- border-top: 2px solid var(--deep);
- padding-top: 18px;
- color: var(--muted);
- line-height: 1.7;
- position: sticky;
- top: 24px;
- align-self: start;
- }
- .label {
- color: var(--accent-2);
- font-size: 12px;
- font-weight: 800;
- text-transform: uppercase;
- letter-spacing: 0.1em;
- margin-bottom: 12px;
- }
- h1 {
- font-family: Georgia, "Times New Roman", serif;
- font-size: clamp(38px, 6vw, 76px);
- line-height: 1;
- margin: 0 0 24px;
- }
- .deck {
- font-size: clamp(17px, 2vw, 21px);
- color: #45413b;
- line-height: 1.75;
- margin: 0 0 42px;
- max-width: 780px;
- }
- section {
- background: var(--panel);
- border: 1px solid var(--line);
- padding: clamp(24px, 4vw, 38px);
- margin-bottom: 22px;
- }
- h2 {
- font-family: Georgia, "Times New Roman", serif;
- font-size: clamp(26px, 4vw, 38px);
- margin: 0 0 18px;
- }
- p {
- color: var(--muted);
- line-height: 1.85;
- font-size: 17px;
- margin: 0 0 18px;
- }
- .back {
- display: inline-block;
- margin-top: 22px;
- color: var(--accent);
- font-weight: 800;
- }
- footer {
- padding: 28px clamp(20px, 5vw, 72px);
- border-top: 1px solid var(--line);
- color: var(--muted);
- display: flex;
- justify-content: space-between;
- gap: 16px;
- flex-wrap: wrap;
- font-size: 14px;
- }
- @media (max-width: 900px) {
- article { grid-template-columns: 1fr; }
- .meta { position: static; }
- }
- </style>
- <script type="application/ld+json">
- {
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식",
- "description": "Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.",
- "dateModified": "2026-07-04",
- "mainEntityOfPage": "https://link-hub.org/posts/agepo-링크허브 디렉토리 안내-operating-system.html",
- "publisher": {
- "@type": "Organization",
- "name": "Link Hub"
- }
- }
- </script>
-  <meta name="twitter:card" content="summary">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아게포 BPaaS에서 여러 사이트의 글을 검토하고 승인하는 순서</title>
+<meta name="description" content="아게포의 Windows 사이트 운영 프로그램 BPaaS에서 여러 홈페이지 중 원하는 글만 고르고, 게시 전 원문·주소·실행 범위를 확인합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://link-hub.org/posts/agepo-bpaas-operating-system.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="아게포 BPaaS에서 여러 사이트의 글을 검토하고 승인하는 순서">
+<meta property="og:description" content="아게포의 Windows 사이트 운영 프로그램 BPaaS에서 여러 홈페이지 중 원하는 글만 고르고, 게시 전 원문·주소·실행 범위를 확인합니다.">
+<meta property="og:url" content="https://link-hub.org/posts/agepo-bpaas-operating-system.html">
+<meta property="og:image" content="https://link-hub.org/assets/linkhub-asset-map.png">
+<style>:root{color-scheme:light;--ink:#1f2a2e;--muted:#4d5655;--paper:#f7f4ec;--line:#bdbdab;--accent:#0b665e;--rust:#943b24;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+a:hover{color:var(--rust)}
+header,main,footer{width:min(1160px,92%);margin-inline:auto}
+header,nav,footer,.brand,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1.1rem}
+header,footer{justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem;gap:.7rem;color:var(--ink);font-weight:850;text-decoration:none}
+.brand-mark{border:2px solid var(--accent);border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;color:var(--accent);font-size:.93rem}
+nav a,.tabs a{font-weight:650;line-height:1.6;padding:.3rem 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.95rem,4.8vw,3.8rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.38rem,2.7vw,2rem);letter-spacing:-.03em}
+h3{font-size:1.2rem}
+main{padding-block:clamp(1.6rem,4vw,3.6rem)}
+.lead{margin:.75rem 0 1.5rem;color:var(--muted);font-size:1.05rem}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.93rem}
+@media(max-width:720px){header,nav,.tabs{gap:.6rem 1rem}header{padding:.8rem 0}nav,.tabs{font-size:.94rem}.featured,.group,.entries{grid-template-columns:1fr}.group{gap:.9rem}.resources{columns:1}.lead{margin:.5rem 0 1rem}.feature{gap:.6rem}.feature h2{font-size:1.3rem}}
+
+main{max-width:760px}h1{font-size:clamp(1.85rem,4vw,2.95rem)}article h2{font-size:1.5rem;margin:1.9rem 0 .5rem}article p,article li{margin:.7rem 0}article{font-size:1.04rem}article ul,article ol{padding-left:1.35rem}blockquote{margin:1rem 0;border-left:4px solid var(--accent);padding:1rem 1.2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1.2rem 0;background:#fff}th,td{padding:.75rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}caption{padding:.75rem 0;text-align:left;font-weight:700}aside{border-top:2px solid var(--ink);margin-top:2rem;padding-top:1rem}code{overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"아게포 BPaaS에서 여러 사이트의 글을 검토하고 승인하는 순서","url":"https://link-hub.org/posts/agepo-bpaas-operating-system.html","description":"아게포의 Windows 사이트 운영 프로그램 BPaaS에서 여러 홈페이지 중 원하는 글만 고르고, 게시 전 원문·주소·실행 범위를 확인합니다.","inLanguage":"ko"}</script>
+<style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
- <header class="topbar">
- <a class="brand" href="/">
- <span class="brand-mark">LH</span>
- <span>Link Hub</span>
- </a>
- <a href="/sitemap.xml">사이트맵</a>
- </header>
-
- <article>
- <aside class="meta">
- <div class="label">owned asset / agepo</div>
- <div>Link Hub owned asset note</div>
- <div>Updated 2026-07-04</div>
- <a class="back" href="/">허브로 돌아가기</a>
- </aside>
- <div>
- <h1>Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식</h1>
- <p class="deck">Agepo 캠페인이 링크허브 디렉토리 안내의 Scouter, Architect, Ghost, Closer 흐름으로 검색 자산을 생성하고 운영하는 구조를 정리합니다.</p>
- 
- <section>
- <h2>Agepo는 단일 사이트가 아니라 운영 체계입니다</h2>
- <p>Agepo 캠페인은 개별 랜딩 페이지 하나를 만들고 끝내는 방식이 아니라, 키워드 발굴부터 사이트 생성, 포스팅, 링크 분배, 검색엔진 제출까지 이어지는 운영 체계를 기준으로 움직입니다.</p>
- <p>링크허브 디렉토리 안내는 이 흐름을 Scouter, Architect, Ghost, Closer 단계로 나누어 관리합니다. 각 단계는 독립적인 역할을 가지지만, 최종 기준은 site-registry에 남는 배포 상태와 검색 접근성입니다.</p>
- </section>
-
- <section>
- <h2>판매 가능한 자산으로 남기는 설계</h2>
- <p>생성된 사이트는 임시 실험물이 아니라, 도메인, 로컬 원본, 배포 저장소, 색인 상태가 함께 추적되는 운영 자산입니다. 특정 키워드에서 노출이 시작되면 해당 사이트 자체가 매각 또는 대행 운영의 단위가 될 수 있습니다.</p>
- <p>그래서 링크허브는 단순 링크 목록보다 더 엄격한 역할을 갖습니다. 어느 자산이 실제 도메인을 갖고 있고, 어떤 계층에서 어떤 캠페인에 속하는지를 사람이 읽을 수 있는 형태로 공개합니다.</p>
- </section>
-
- <section>
- <h2>링크허브가 맡는 위치</h2>
- <p>Link Hub는 Agepo 캠페인의 자산 안내판입니다. 루트 페이지는 대표 자산을 보여주고, 하위 문서는 링크허브 디렉토리 안내 운영 방식과 개별 인프라 역할을 설명합니다.</p>
- <p>검색엔진이 따라갈 수 있도록 robots.txt, sitemap.xml, canonical URL을 함께 배포하며, 추가되는 커스텀 도메인은 registry와 배포 상태가 맞을 때만 허브 안에 노출합니다.</p>
- </section>
- </div>
- </article>
-
- <footer>
- <span>© 2026 Link Hub. Owned asset reference.</span>
- <span>Canonical: https://link-hub.org/posts/agepo-링크허브 디렉토리 안내-operating-system.html</span>
- </footer>
+<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LH</span>Link Hub</a><nav aria-label="주요 탐색"><a href="/#directory">디렉터리</a><a href="/#resources">자료실</a><a href="/sitemap.xml">사이트맵</a></nav></header>
+<main>
+<h1>아게포 BPaaS에서 여러 사이트의 글을 검토하고 승인하는 순서</h1>
+<article>
+<p class="lead">관련 서비스 안내 · BPaaS는 아게포(AGEPO)가 만든 Windows용 사이트 운영 프로그램입니다.</p>
+<p>여러 사이트를 운영할 때는 <strong>고칠 글의 주소와 바꿀 항목</strong>을 먼저 적고, 검토할 초안만 요청하세요. 홈페이지에 반영하는 작업은 검토 뒤에 따로 승인합니다.</p>
+<h2>같은 가게의 두 페이지가 다르게 안내한다면</h2>
+<p>가령 새 영업시간을 공지에 반영하려고 합니다. 홈페이지와 찾아오는 길에는 시간이 다르게 적혀 있습니다. 어느 쪽이 최신인지 아직 모른다면 두 곳을 한꺼번에 바꿔 달라고 하기보다, 지금 적힌 내용과 근거를 먼저 비교해 보세요.</p>
+<blockquote>이 사이트에서 영업시간이 적힌 페이지를 찾아서 주소와 현재 문구를 보여줘. 공지에 있는 새 시간과 다른 곳을 표시하고, 아직 게시하지 마.</blockquote>
+<p>비교 결과에 홈페이지와 찾아오는 길이 함께 나왔다면, 변경 기준이 되는 공지의 적용 날짜를 먼저 확인하세요. 공지가 임시 휴무 안내라면 평소 영업시간을 그대로 두어야 할 수도 있습니다.</p>
+<h2>초안을 받은 다음에 볼 항목</h2>
+<table><caption>검토할 내용과 결정할 일</caption><tbody>
+<tr><th scope="row">주소</th><td>바꾸려는 사이트와 페이지인지 확인합니다. 비슷한 이름의 다른 지점이나 예전 공지가 섞였으면 빼 달라고 요청하세요.</td></tr>
+<tr><th scope="row">근거</th><td>새 영업시간이 적용되는 날짜와 요일, 예외일이 초안에 들어 있는지 봅니다.</td></tr>
+<tr><th scope="row">변경 범위</th><td>제목과 본문 중 어느 쪽을 바꿀지, 이미 맞는 페이지나 다른 채널의 글은 제외할지 정합니다.</td></tr>
+<tr><th scope="row">게시 후</th><td>성공·실패·대기를 나눠 보고, 성공한 주소에서 바뀐 문구가 실제로 읽히는지 확인합니다.</td></tr>
+</tbody></table>
+<h2>초안이 맞아도 게시 범위는 다시 적으세요</h2>
+<p>예를 들어 “홈페이지와 찾아오는 길 중 홈페이지에만 이 문구를 반영해 줘”라고 요청했다면, 새 계획에 다른 주소가 들어 있는지 살펴보세요. 그 다음 검토한 범위만 승인합니다. 여러 사이트를 한 캠페인에 묶었어도 한 글만 고치는 요청에는 그 주소를 따로 적어 두는 편이 좋습니다.</p>
+<p>글을 공개하고 검색엔진에 주소를 제출했다는 기록은 실제 색인 여부와 구분해 두세요. 검색 결과를 살펴볼 땐 공개한 주소와 검색엔진이 읽은 주소가 같은지 확인합니다.</p>
+<aside><p><a href="https://agepo.co.kr/bpaas.html#approve">아게포 공식 BPaaS 승인 안내</a> · <a href="https://agepo.co.kr/bpaas.html">운영 예시와 도입 조건</a></p><p><a href="linkhub-owned-asset-map.html">사이트맵과 대표 주소를 대조하는 순서</a></p></aside>
+</article>
     <nav class="post-pager" aria-label="글 이동">
       <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="../posts/campaign-registry-link-graph.html">캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준 →</a>
+      <a class="post-pager__next" href="agepo-da-field-check.html">아게포 DA 시연 전 준비할 야장과 외관조사망도 대조법 →</a>
     </nav>
-  </body>
+    </main>
+<footer><span>© 2026 Link Hub</span><a href="/">링크 허브로 돌아가기</a></footer>
+</body>
 </html>

@@ -1,202 +1,79 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준 | Link Hub</title>
- <meta name="description" content="외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.">
- <meta name="robots" content="index,follow,max-image-preview:large">
- <link rel="canonical" href="https://link-hub.org/posts/campaign-registry-link-graph.html">
- <link rel="icon" type="image/svg+xml" href="/favicon.svg">
- <meta property="og:type" content="article">
- <meta property="og:title" content="캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준 | Link Hub">
- <meta property="og:description" content="외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.">
- <meta property="og:url" content="https://link-hub.org/posts/campaign-registry-link-graph.html">
- <meta property="og:image" content="https://link-hub.org/og-image.svg">
- <style>
- :root {
- color-scheme: light;
- --ink: #171717;
- --muted: #66645f;
- --line: #d9d4c8;
- --paper: #f7f4ec;
- --panel: #ffffff;
- --accent: #0f6f68;
- --accent-2: #b84a2f;
- --deep: #1f2a2e;
- font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
- }
- * { box-sizing: border-box; }
- body {
- margin: 0;
- background: var(--paper);
- color: var(--ink);
- letter-spacing: 0;
- }
- a { color: inherit; text-decoration: none; }
- .topbar {
- display: flex;
- justify-content: space-between;
- align-items: center;
- padding: 22px clamp(20px, 5vw, 72px);
- border-bottom: 1px solid var(--line);
- background: rgba(247, 244, 236, 0.94);
- }
- .brand {
- display: flex;
- align-items: center;
- gap: 12px;
- font-weight: 800;
- font-size: 17px;
- }
- .brand-mark {
- width: 30px;
- height: 30px;
- border: 2px solid var(--deep);
- display: grid;
- place-items: center;
- font-size: 14px;
- color: var(--accent);
- background: var(--panel);
- }
- article {
- display: grid;
- grid-template-columns: minmax(220px, 0.42fr) minmax(0, 0.9fr);
- gap: clamp(28px, 5vw, 72px);
- padding: clamp(46px, 7vw, 92px) clamp(20px, 5vw, 72px) 80px;
- }
- .meta {
- border-top: 2px solid var(--deep);
- padding-top: 18px;
- color: var(--muted);
- line-height: 1.7;
- position: sticky;
- top: 24px;
- align-self: start;
- }
- .label {
- color: var(--accent-2);
- font-size: 12px;
- font-weight: 800;
- text-transform: uppercase;
- letter-spacing: 0.1em;
- margin-bottom: 12px;
- }
- h1 {
- font-family: Georgia, "Times New Roman", serif;
- font-size: clamp(38px, 6vw, 76px);
- line-height: 1;
- margin: 0 0 24px;
- }
- .deck {
- font-size: clamp(17px, 2vw, 21px);
- color: #45413b;
- line-height: 1.75;
- margin: 0 0 42px;
- max-width: 780px;
- }
- section {
- background: var(--panel);
- border: 1px solid var(--line);
- padding: clamp(24px, 4vw, 38px);
- margin-bottom: 22px;
- }
- h2 {
- font-family: Georgia, "Times New Roman", serif;
- font-size: clamp(26px, 4vw, 38px);
- margin: 0 0 18px;
- }
- p {
- color: var(--muted);
- line-height: 1.85;
- font-size: 17px;
- margin: 0 0 18px;
- }
- .back {
- display: inline-block;
- margin-top: 22px;
- color: var(--accent);
- font-weight: 800;
- }
- footer {
- padding: 28px clamp(20px, 5vw, 72px);
- border-top: 1px solid var(--line);
- color: var(--muted);
- display: flex;
- justify-content: space-between;
- gap: 16px;
- flex-wrap: wrap;
- font-size: 14px;
- }
- @media (max-width: 900px) {
- article { grid-template-columns: 1fr; }
- .meta { position: static; }
- }
- </style>
- <script type="application/ld+json">
- {
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준",
- "description": "외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.",
- "dateModified": "2026-07-04",
- "mainEntityOfPage": "https://link-hub.org/posts/campaign-registry-link-graph.html",
- "publisher": {
- "@type": "Organization",
- "name": "Link Hub"
- }
- }
- </script>
-  <meta name="twitter:card" content="summary">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사이트 도메인을 옮길 때 기존 링크와 새 주소 연결하기</title>
+<meta name="description" content="운영하던 사이트를 새 도메인으로 옮기기 전에 기존 글의 주소와 새 주소, 자료 원본, 실제 연결을 한 줄씩 기록하는 방법을 설명합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://link-hub.org/posts/campaign-registry-link-graph.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="사이트 도메인을 옮길 때 기존 링크와 새 주소 연결하기">
+<meta property="og:description" content="운영하던 사이트를 새 도메인으로 옮기기 전에 기존 글의 주소와 새 주소, 자료 원본, 실제 연결을 한 줄씩 기록하는 방법을 설명합니다.">
+<meta property="og:url" content="https://link-hub.org/posts/campaign-registry-link-graph.html">
+<meta property="og:image" content="https://link-hub.org/assets/linkhub-asset-map.png">
+<style>:root{color-scheme:light;--ink:#1f2a2e;--muted:#4d5655;--paper:#f7f4ec;--line:#bdbdab;--accent:#0b665e;--rust:#943b24;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+a:hover{color:var(--rust)}
+header,main,footer{width:min(1160px,92%);margin-inline:auto}
+header,nav,footer,.brand,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1.1rem}
+header,footer{justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem;gap:.7rem;color:var(--ink);font-weight:850;text-decoration:none}
+.brand-mark{border:2px solid var(--accent);border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;color:var(--accent);font-size:.93rem}
+nav a,.tabs a{font-weight:650;line-height:1.6;padding:.3rem 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.95rem,4.8vw,3.8rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.38rem,2.7vw,2rem);letter-spacing:-.03em}
+h3{font-size:1.2rem}
+main{padding-block:clamp(1.6rem,4vw,3.6rem)}
+.lead{margin:.75rem 0 1.5rem;color:var(--muted);font-size:1.05rem}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.93rem}
+@media(max-width:720px){header,nav,.tabs{gap:.6rem 1rem}header{padding:.8rem 0}nav,.tabs{font-size:.94rem}.featured,.group,.entries{grid-template-columns:1fr}.group{gap:.9rem}.resources{columns:1}.lead{margin:.5rem 0 1rem}.feature{gap:.6rem}.feature h2{font-size:1.3rem}}
+
+main{max-width:760px}h1{font-size:clamp(1.85rem,4vw,2.95rem)}article h2{font-size:1.5rem;margin:1.9rem 0 .5rem}article p,article li{margin:.7rem 0}article{font-size:1.04rem}article ul,article ol{padding-left:1.35rem}blockquote{margin:1rem 0;border-left:4px solid var(--accent);padding:1rem 1.2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1.2rem 0;background:#fff}th,td{padding:.75rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}caption{padding:.75rem 0;text-align:left;font-weight:700}aside{border-top:2px solid var(--ink);margin-top:2rem;padding-top:1rem}code{overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"사이트 도메인을 옮길 때 기존 링크와 새 주소 연결하기","url":"https://link-hub.org/posts/campaign-registry-link-graph.html","description":"운영하던 사이트를 새 도메인으로 옮기기 전에 기존 글의 주소와 새 주소, 자료 원본, 실제 연결을 한 줄씩 기록하는 방법을 설명합니다.","inLanguage":"ko"}</script>
+<style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
- <header class="topbar">
- <a class="brand" href="/">
- <span class="brand-mark">LH</span>
- <span>Link Hub</span>
- </a>
- <a href="/sitemap.xml">사이트맵</a>
- </header>
-
- <article>
- <aside class="meta">
- <div class="label">owned asset / operations</div>
- <div>Link Hub owned asset note</div>
- <div>Updated 2026-07-04</div>
- <a class="back" href="/">허브로 돌아가기</a>
- </aside>
- <div>
- <h1>캠페인 Registry와 Link Graph: 잡음 없는 편입을 위한 기준</h1>
- <p class="deck">외부 사이트 편입, 커스텀 도메인 추가, 링크쥬스 승계를 같은 기준으로 맞추기 위한 링크허브 디렉토리 안내 운영 원칙입니다.</p>
- 
- <section>
- <h2>편입은 파일 복사가 아니라 상태 정합성 작업입니다</h2>
- <p>외부에서 운영하던 사이트를 링크허브 디렉토리 안내에 넣을 때는 로컬 관리 폴더만 만드는 것으로 충분하지 않습니다. 캠페인, 티어, 도메인, 호스트, 배포 방식, GSC 상태가 같은 레코드로 이어져야 합니다.</p>
- <p>로컬 원본이 없으면 연결된 호스트에서 내려받아 보존하거나, 확인 가능한 배포 저장소에서 원본을 복구한 뒤 편입해야 합니다. 임의로 새 HTML을 만들어 덮는 방식은 기존 랭킹과 링크 이력을 훼손할 수 있습니다.</p>
- </section>
-
- <section>
- <h2>Registry가 단일 기준이어야 하는 이유</h2>
- <p>링크허브 디렉토리 안내는 사이트가 많아질수록 파일명, 도메인명, GitHub Pages 프로젝트명, 캠페인명이 서로 어긋날 위험이 커집니다. 그래서 운영 판단은 site-registry를 기준으로 하고, 개별 파일은 그 결과를 따라가야 합니다.</p>
- <p>도메인이 없는 T3 사이트에 서브도메인을 붙일 때도 tier 필터, 기존 도메인 여부, 로컬 콘텐츠 충실도, 사이트맵 상태를 함께 확인해야 합니다. 이 기준이 없으면 이미 도메인이 붙은 사이트에 새 도메인을 덮는 사고가 생깁니다.</p>
- </section>
-
- <section>
- <h2>Link Graph 승계의 핵심</h2>
- <p>링크쥬스 이력은 URL 문자열만이 아니라 대상 사이트의 정체성과 함께 해석되어야 합니다. 같은 slug의 사이트가 커스텀 도메인을 얻는 경우에는 기존 link-graph 기록이 같은 사이트로 이어져야 합니다.</p>
- <p>따라서 커스텀 도메인 작업 후에는 registry, 로컬 CNAME, sitemap.xml, robots.txt, 배포 결과, link-graph 대상 리소스를 함께 검증해야 합니다. Link Hub는 이 검증 흐름을 공개적으로 설명하는 루트 역할을 합니다.</p>
- </section>
- </div>
- </article>
-
- <footer>
- <span>© 2026 Link Hub. Owned asset reference.</span>
- <span>Canonical: https://link-hub.org/posts/campaign-registry-link-graph.html</span>
- </footer>
+<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LH</span>Link Hub</a><nav aria-label="주요 탐색"><a href="/#directory">디렉터리</a><a href="/#resources">자료실</a><a href="/sitemap.xml">사이트맵</a></nav></header>
+<main>
+<h1>사이트 도메인을 옮길 때 기존 링크와 새 주소 연결하기</h1>
+<article>
+<p>도메인을 바꾸기 전에는 <strong>기존 주소에서 찾던 글을 새 주소에서도 그대로 읽을 수 있는지</strong> 확인할 대응표부터 만드세요. 홈 주소만 적어 두면 글 하나에 걸린 링크가 어디로 이동할지 놓치기 쉽습니다.</p>
+<h2>원본을 먼저 확인하세요</h2>
+<p>외부에서 관리하던 사이트를 넘겨받았다면 등록 정보와 실제 배포된 문서가 같은지 봅니다. 이름이 같은 폴더만 발견했다면 대표 글의 제목과 본문을 공개본과 대조하세요. 로컬 원본이 없을 때는 소유자가 확인한 배포 원본을 먼저 확보합니다.</p>
+<p>한 캠페인에서 여러 사이트를 관리한다면 사이트 식별자와 실제 호스트를 한 줄에 적어 두세요. 계정 이름이나 저장소 이름만으로 어느 사이트의 자료인지 판단하기 어렵습니다.</p>
+<h2>주소 대응표 예시</h2>
+<p>아래 두 경로는 설명용입니다. 실제 표에는 변경 전후 도메인을 포함한 전체 주소를 적고, 누가 어떤 글에서 그 주소로 연결하는지도 기록합니다.</p>
+<table><thead><tr><th scope="col">기존 글</th><th scope="col">새 사이트에서 찾은 글</th><th scope="col">확인할 일</th></tr></thead><tbody>
+<tr><td>요금표<br><code>/price</code></td><td>동일 요금표<br><code>/guide/price</code></td><td>기존 링크가 현재 요금표를 여는지 확인합니다.</td></tr>
+<tr><td>예약 취소<br><code>/cancel</code></td><td>예약 안내 첫 화면</td><td>취소 조건이 빠졌다면 연결 전에 실제 안내를 찾습니다.</td></tr>
+</tbody></table>
+<h2>연결 기록은 어떻게 남길까요?</h2>
+<p>예를 들어 방문 안내 글의 ‘취소 방법’이라는 문구가 이전의 예약 취소 페이지를 가리킨다면, 링크 출발지와 문구, 기존 도착 주소를 함께 보관합니다. 새 주소를 넣은 뒤 링크를 직접 열어 방문자가 찾던 취소 조건을 그대로 읽을 수 있는지 확인하세요.</p>
+<p>이렇게 출발지와 도착지의 관계를 기록한 목록을 링크 그래프라고 부릅니다. 주소가 바뀐 다음에도 어떤 글에서 어디로 연결했는지 찾아볼 수 있습니다. 표에서 확인을 마친 항목과 대체 문서를 아직 찾지 못한 항목을 구별해 둡니다.</p>
+<h2>공개 뒤 다시 확인할 곳</h2>
+<p>홈을 한 번 열어 보는 데서 끝내지 말고 기존에 링크를 받은 하위 글도 확인하세요. 새 주소에서 다른 페이지가 열리거나 안내가 사라졌다면 그 글의 연결부터 다시 점검합니다. 최종 주소가 맞으면 <a href="linkhub-owned-asset-map.html">대표 주소와 사이트맵의 기록</a>도 대조하세요.</p>
+<aside><p><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=ko">Google 링크 권장사항</a> · <a href="/#search">사이트 운영 자료 모음</a></p></aside>
+</article>
     <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="../posts/agepo-bpaas-operating-system.html">← Agepo와 링크허브 디렉토리 안내 운영 시스템: 검색 자산을 관리하는 방식</a>
+      <a class="post-pager__prev" href="agepo-da-field-check.html">← 아게포 DA 시연 전 준비할 야장과 외관조사망도 대조법</a>
       <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="../posts/juice-1.html">백링크 허브 사이트 등록 전에 확인할 주스 링크 전략 →</a>
+      <a class="post-pager__next" href="colink-dualsense-mic.html">co-Link에서 듀얼센스 마이크로 말하며 헤드폰 음질 유지하기 →</a>
     </nav>
-  </body>
+    </main>
+<footer><span>© 2026 Link Hub</span><a href="/">링크 허브로 돌아가기</a></footer>
+</body>
 </html>

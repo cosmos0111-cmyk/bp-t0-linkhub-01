@@ -1,121 +1,78 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SaaS 아키텍처의 미래와 멀티테넌시(Multi-Tenancy)의 철학적 깊이</title>
-<meta name="description" content="현대 비즈니스를 지탱하는 강력한 주춧돌 중 하나는 소프트웨어를 서비스 형태로 구독 및 소비하는 SaaS(Software as a Service) 아키텍처입니다.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Noto+Sans+KR:wght@400;900&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background-color: #05070a;
-      color: #cbd5e1;
-      font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
-      line-height: 1.8;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-    }
-    .wrapper {
-      max-width: 800px;
-      width: 100%;
-    }
-    header {
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 20px;
-      margin-bottom: 40px;
-    }
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    main { margin-bottom: 60px; }
-    .label {
-      font-size: 0.75rem;
-      font-family: monospace;
-      color: #06b6d4;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 30px;
-      line-height: 1.3;
-    }
-    .article-body {
-      font-size: 1.05rem;
-      color: #94a3b8;
-    }
-    .article-body p { margin-bottom: 24px; text-align: justify; }
-    .article-body h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 40px 0 20px 0;
-      border-left: 4px solid #06b6d4;
-      padding-left: 12px;
-    }
-    footer {
-      border-top: 1px solid #1e293b;
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #475569;
-    }
-  </style>
-  <link rel="canonical" href="https://link-hub.org/posts/normal-1.html">
-  <meta property="og:url" content="https://link-hub.org/posts/normal-1.html">
-  <meta property="og:title" content="SaaS 아키텍처의 미래와 멀티테넌시(Multi-Tenancy)의 철학적 깊이">
-  <meta property="og:description" content="현대 비즈니스를 지탱하는 강력한 주춧돌 중 하나는 소프트웨어를 서비스 형태로 구독 및 소비하는 SaaS(Software as a Service) 아키텍처입니다.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>멀티테넌시 SaaS에서 고객별 자료를 구분하는 방법</title>
+<meta name="description" content="여러 고객이 한 프로그램을 사용하는 환경에서 같은 이름의 문서와 내보내기 자료를 구별하는 방법을 가상의 두 업체 사례로 설명합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://link-hub.org/posts/normal-1.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="멀티테넌시 SaaS에서 고객별 자료를 구분하는 방법">
+<meta property="og:description" content="여러 고객이 한 프로그램을 사용하는 환경에서 같은 이름의 문서와 내보내기 자료를 구별하는 방법을 가상의 두 업체 사례로 설명합니다.">
+<meta property="og:url" content="https://link-hub.org/posts/normal-1.html">
+<meta property="og:image" content="https://link-hub.org/assets/linkhub-asset-map.png">
+<style>:root{color-scheme:light;--ink:#1f2a2e;--muted:#4d5655;--paper:#f7f4ec;--line:#bdbdab;--accent:#0b665e;--rust:#943b24;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+a:hover{color:var(--rust)}
+header,main,footer{width:min(1160px,92%);margin-inline:auto}
+header,nav,footer,.brand,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1.1rem}
+header,footer{justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem;gap:.7rem;color:var(--ink);font-weight:850;text-decoration:none}
+.brand-mark{border:2px solid var(--accent);border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;color:var(--accent);font-size:.93rem}
+nav a,.tabs a{font-weight:650;line-height:1.6;padding:.3rem 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.95rem,4.8vw,3.8rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.38rem,2.7vw,2rem);letter-spacing:-.03em}
+h3{font-size:1.2rem}
+main{padding-block:clamp(1.6rem,4vw,3.6rem)}
+.lead{margin:.75rem 0 1.5rem;color:var(--muted);font-size:1.05rem}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.93rem}
+@media(max-width:720px){header,nav,.tabs{gap:.6rem 1rem}header{padding:.8rem 0}nav,.tabs{font-size:.94rem}.featured,.group,.entries{grid-template-columns:1fr}.group{gap:.9rem}.resources{columns:1}.lead{margin:.5rem 0 1rem}.feature{gap:.6rem}.feature h2{font-size:1.3rem}}
+
+main{max-width:760px}h1{font-size:clamp(1.85rem,4vw,2.95rem)}article h2{font-size:1.5rem;margin:1.9rem 0 .5rem}article p,article li{margin:.7rem 0}article{font-size:1.04rem}article ul,article ol{padding-left:1.35rem}blockquote{margin:1rem 0;border-left:4px solid var(--accent);padding:1rem 1.2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1.2rem 0;background:#fff}th,td{padding:.75rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}caption{padding:.75rem 0;text-align:left;font-weight:700}aside{border-top:2px solid var(--ink);margin-top:2rem;padding-top:1rem}code{overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"멀티테넌시 SaaS에서 고객별 자료를 구분하는 방법","url":"https://link-hub.org/posts/normal-1.html","description":"여러 고객이 한 프로그램을 사용하는 환경에서 같은 이름의 문서와 내보내기 자료를 구별하는 방법을 가상의 두 업체 사례로 설명합니다.","inLanguage":"ko"}</script>
+<style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <div class="wrapper">
-    <header>
-      <a href="../index.html" class="brand">LINK-HUB.ORG</a>
-    </header>
-    <main>
-      <div class="label">// SAAS ARCHITECTURE</div>
-      <h1>SaaS 아키텍처의 미래와 멀티테넌시(Multi-Tenancy)의 철학적 깊이</h1>
-      <div class="article-body">
-        <p>
-          현대 비즈니스를 지탱하는 강력한 주춧돌 중 하나는 소프트웨어를 서비스 형태로 구독 및 소비하는 SaaS(Software as a Service) 아키텍처입니다. 하나의 거대한 클라우드 자원 인프라 내에서 수많은 사용자 그룹(Tenants)이 각자의 데이터 보안성과 고유한 비즈니스 규칙을 유지한 채 공존하는 '멀티테넌시(Multi-Tenancy)' 모델은 단순한 효율성 극대화를 넘어 현대 컴퓨터 과학과 철학적 신뢰 구조가 만나는 정점에 서 있습니다. 하나의 물리적 공간 속에서 수천 개의 독립된 자아가 상호 간섭 없이 조화롭게 살아갈 수 있도록 설계하는 일은 고도의 수학적 설계와 격조 높은 테크니컬 신뢰도가 뒷받침되어야만 비로소 완전해집니다.
-        </p>
-        <p>
-          과거의 소프트웨어 제공 방식이 하나의 집을 통째로 지어 단 한 사람의 소유주에게 인도하는 독점적 구조였다면, 현대의 지능형 멀티테넌시 아키텍처는 고도로 설계된 웅장한 스마트 셰어하우스와 같습니다. 벽 하나, 파이프라인 하나를 공유하면서도 각자의 완벽한 프라이버시와 방음 설계를 갖춘 이 우아한 아파트형 인프라 구조는 비즈니스의 운영 마진을 획기적으로 낮추고, 전체 시스템 성능의 점진적인 수혈과 SEO적인 권위를 매끄럽게 흘려보낼 수 있는 유기적인 기하학적 매핑의 토대가 됩니다.
-        </p>
-        
-        <h2>가상화 격리와 데이터베이스 풀 아키텍처</h2>
-        <p>
-          멀티테넌시를 구현할 때 가장 큰 도전 과제는 '어떻게 완벽하게 이웃 테넌트의 간섭을 차단하는가'입니다. 이를 위해 엔지니어들은 데이터베이스 레벨에서 세 가지 고유한 패턴을 취사선택합니다. 첫째는 각 테넌트마다 물리적 데이터베이스를 별도로 배정하는 완전 독립형 패턴, 둘째는 동일한 데이터베이스 내에서 스키마(Schema)를 다르게 분기하는 격리 패턴, 셋째는 하나의 테이블을 공유하면서 테넌트 식별 키(Tenant ID)로 로지컬 필터링을 수행하는 풀(Pool) 공유 패턴입니다.
-        </p>
-        <p>
-          데이터 공유 풀 아키텍처는 인프라 리소스를 극도로 아끼면서도 검색엔진의 크롤 버짓과 도메인 파워 가치를 효율적으로 활용할 수 있게 돕지만, 하나의 테넌트가 폭발적인 트래픽(Noisy Neighbor)을 유발할 때 다른 이웃 테넌트의 응답 성능이 저하되는 심각한 리스크가 존재합니다. 이를 방지하기 위해 정교한 속도 제한(Rate Limiting) 프로토콜과 FNV-1a 해시 기반 라우팅 지문 회피 전략이 백엔드 엔진에 탑재됩니다. 이러한 시스템 장치들은 도메인들 본연의 유기적 통로를 해치지 않으면서 안정적인 서비스 평형 상태를 영속적으로 유지시킵니다.
-        </p>
-
-        <h2>단단하고 정결한 시스템 빌드를 향한 여정</h2>
-        <p>
-          우리가 설계한 시스템에서 외부 제3의 유료 도구에 지나치게 짬처리를 대행시키지 않고, 시스템 고유의 네이티브 역량만으로 격리성과 링크 파워를 정직하게 순환시킬 수 있는 구조를 일구어 가는 것은 비즈니스 영속성을 지키는 데 있어 핵심적인 자산이 됩니다. 고된 아키텍처 디버깅이 끝난 깊은 밤, 완성된 멀티테넌트 대시보드의 정갈하게 정렬된 노드 지표들을 가만히 지켜보고 있을 때, 우리는 다가올 냉혹한 비즈니스의 격랑 속에서도 시스템을 정결하게 지켜낼 수 있는 평화로운 지혜의 성찰을 온전히 마주하게 될 것입니다.
-        </p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="../posts/namanavi-license-infra.html">← NamaNavi 인프라 노트: 라이선스와 배포 운영의 기준점</a>
+<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LH</span>Link Hub</a><nav aria-label="주요 탐색"><a href="/#directory">디렉터리</a><a href="/#resources">자료실</a><a href="/sitemap.xml">사이트맵</a></nav></header>
+<main>
+<h1>멀티테넌시 SaaS에서 고객별 자료를 구분하는 방법</h1>
+<article>
+<p>여러 고객이 한 프로그램을 사용하는 멀티테넌시 환경에서는 <strong>문서 이름보다 먼저 그 문서가 속한 고객 조직</strong>을 확인하세요. 같은 이름의 문서가 여러 곳에 있어도 열어 보거나 내보내야 할 자료는 조직마다 다릅니다.</p>
+<h2>두 매장의 ‘겨울 메뉴’</h2>
+<p>가상의 빵집과 카페가 같은 프로그램으로 홈페이지를 관리한다고 해 보겠습니다. 두 곳 모두 ‘겨울 메뉴’라는 제목의 문서를 만듭니다. 프로그램 화면에서 제목만 검색하면 같은 이름을 가진 결과가 나올 수 있습니다.</p>
+<table><caption>같은 제목을 구별하기 위해 기록할 값</caption><thead><tr><th scope="col">고객 조직</th><th scope="col">문서 제목</th><th scope="col">담당자에게 필요한 자료</th></tr></thead><tbody>
+<tr><td>빵집</td><td>겨울 메뉴</td><td>예약할 수 있는 빵과 수령일</td></tr>
+<tr><td>카페</td><td>겨울 메뉴</td><td>음료 이름과 판매 시작일</td></tr>
+</tbody></table>
+<p>빵집에서 내보내 달라는 연락을 받았다면 파일 이름을 확인하기 전에 현재 선택한 조직과 요청한 사이트를 대조합니다. 결과물에서도 카페 자료가 섞이지 않았는지 제목과 본문을 함께 살펴보세요.</p>
+<h2>자료를 저장하는 방식은 하나일까요?</h2>
+<p>운영자는 고객별 데이터베이스를 따로 둘 수 있고, 하나의 데이터베이스에서 조직별로 자료를 구분할 수도 있습니다. 한 테이블에 여러 조직의 문서를 둘 때는 문서가 어느 조직에 속하는지 나타내는 식별자가 필요합니다.</p>
+<p>매장을 구분하는 이름과 프로그램에서 구분하는 조직이 항상 일치하는 것은 아닙니다. 한 회사에서 빵집과 카페를 모두 운영한다면 회사 전체를 한 조직으로 묶고 사이트를 따로 관리할 수 있겠죠. 이 경우 내보낼 범위를 매장 단위로 다시 확인해야 합니다.</p>
+<h2>인계 전에 물어볼 말</h2>
+<blockquote>이번 요청은 빵집 사이트의 공개 글만 필요한가요? 아직 검토 중인 초안과 사진도 포함할까요?</blockquote>
+<p>답을 받은 뒤 받은 목록에서 사이트 이름과 문서 상태를 함께 확인합니다. 회사 전체 자료가 필요하다는 답을 받아도 공개용 글과 내부 관리 기록은 따로 구분하세요.</p>
+<aside><p><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models">Microsoft Learn의 멀티테넌시 구성 설명</a> · <a href="namanavi-license-infra.html">공개 목록과 운영 기록 구분하기</a></p></aside>
+</article>
+    <nav class="post-pager" aria-label="글 이동">
+      <a class="post-pager__prev" href="namanavi-license-infra.html">← NamaNavi 운영 기록에서 공개할 정보와 내부 자료 나누기</a>
       <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="../posts/normal-2.html">웹 캐싱 시스템의 기하학적 매핑과 분산 엣지 컴퓨팅의 지형도 →</a>
+      <a class="post-pager__next" href="normal-2.html">수정한 웹페이지가 예전 내용으로 보일 때 캐시 확인 순서 →</a>
     </nav>
     </main>
-    <footer>
-      <div>&copy; 2026 LINK-HUB.ORG. All rights reserved.</div>
-    </footer>
-  </div>
+<footer><span>© 2026 Link Hub</span><a href="/">링크 허브로 돌아가기</a></footer>
 </body>
 </html>

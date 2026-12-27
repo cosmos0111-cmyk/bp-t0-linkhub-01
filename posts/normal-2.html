@@ -1,121 +1,77 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>웹 캐싱 시스템의 기하학적 매핑과 분산 엣지 컴퓨팅의 지형도</title>
-<meta name="description" content="인터넷의 트래픽 흐름이 폭발적으로 급증할 때, 전 세계의 수많은 오리진 서버(Origin Servers)가 과부하로 쓰러지는 것을 방지하고 최상의 웹 반응 속도를 유지해 주는 핵심 인프라는 분산 캐싱(Caching) 시스템입니다.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Noto+Sans+KR:wght@400;900&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background-color: #05070a;
-      color: #cbd5e1;
-      font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
-      line-height: 1.8;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-    }
-    .wrapper {
-      max-width: 800px;
-      width: 100%;
-    }
-    header {
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 20px;
-      margin-bottom: 40px;
-    }
-    .brand {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    main { margin-bottom: 60px; }
-    .label {
-      font-size: 0.75rem;
-      font-family: monospace;
-      color: #06b6d4;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 30px;
-      line-height: 1.3;
-    }
-    .article-body {
-      font-size: 1.05rem;
-      color: #94a3b8;
-    }
-    .article-body p { margin-bottom: 24px; text-align: justify; }
-    .article-body h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 40px 0 20px 0;
-      border-left: 4px solid #06b6d4;
-      padding-left: 12px;
-    }
-    footer {
-      border-top: 1px solid #1e293b;
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #475569;
-    }
-  </style>
-  <link rel="canonical" href="https://link-hub.org/posts/normal-2.html">
-  <meta property="og:url" content="https://link-hub.org/posts/normal-2.html">
-  <meta property="og:title" content="웹 캐싱 시스템의 기하학적 매핑과 분산 엣지 컴퓨팅의 지형도">
-  <meta property="og:description" content="인터넷의 트래픽 흐름이 폭발적으로 급증할 때, 전 세계의 수많은 오리진 서버(Origin Servers)가 과부하로 쓰러지는 것을 방지하고 최상의 웹 반응 속도를 유지해 주는 핵심 인프라는 분산 캐싱(Caching) 시스템입니다.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수정한 웹페이지가 예전 내용으로 보일 때 캐시 확인 순서</title>
+<meta name="description" content="새 공지가 보이지 않을 때 실제 요청 URL과 응답 본문, 캐시 헤더를 읽고 브라우저와 공유 캐시를 구별해 담당자에게 전달하는 방법입니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://link-hub.org/posts/normal-2.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="수정한 웹페이지가 예전 내용으로 보일 때 캐시 확인 순서">
+<meta property="og:description" content="새 공지가 보이지 않을 때 실제 요청 URL과 응답 본문, 캐시 헤더를 읽고 브라우저와 공유 캐시를 구별해 담당자에게 전달하는 방법입니다.">
+<meta property="og:url" content="https://link-hub.org/posts/normal-2.html">
+<meta property="og:image" content="https://link-hub.org/assets/linkhub-asset-map.png">
+<style>:root{color-scheme:light;--ink:#1f2a2e;--muted:#4d5655;--paper:#f7f4ec;--line:#bdbdab;--accent:#0b665e;--rust:#943b24;font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+a:hover{color:var(--rust)}
+header,main,footer{width:min(1160px,92%);margin-inline:auto}
+header,nav,footer,.brand,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1.1rem}
+header,footer{justify-content:space-between;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem;gap:.7rem;color:var(--ink);font-weight:850;text-decoration:none}
+.brand-mark{border:2px solid var(--accent);border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;color:var(--accent);font-size:.93rem}
+nav a,.tabs a{font-weight:650;line-height:1.6;padding:.3rem 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.95rem,4.8vw,3.8rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.38rem,2.7vw,2rem);letter-spacing:-.03em}
+h3{font-size:1.2rem}
+main{padding-block:clamp(1.6rem,4vw,3.6rem)}
+.lead{margin:.75rem 0 1.5rem;color:var(--muted);font-size:1.05rem}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.93rem}
+@media(max-width:720px){header,nav,.tabs{gap:.6rem 1rem}header{padding:.8rem 0}nav,.tabs{font-size:.94rem}.featured,.group,.entries{grid-template-columns:1fr}.group{gap:.9rem}.resources{columns:1}.lead{margin:.5rem 0 1rem}.feature{gap:.6rem}.feature h2{font-size:1.3rem}}
+
+main{max-width:760px}h1{font-size:clamp(1.85rem,4vw,2.95rem)}article h2{font-size:1.5rem;margin:1.9rem 0 .5rem}article p,article li{margin:.7rem 0}article{font-size:1.04rem}article ul,article ol{padding-left:1.35rem}blockquote{margin:1rem 0;border-left:4px solid var(--accent);padding:1rem 1.2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1.2rem 0;background:#fff}th,td{padding:.75rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}caption{padding:.75rem 0;text-align:left;font-weight:700}aside{border-top:2px solid var(--ink);margin-top:2rem;padding-top:1rem}code{overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"수정한 웹페이지가 예전 내용으로 보일 때 캐시 확인 순서","url":"https://link-hub.org/posts/normal-2.html","description":"새 공지가 보이지 않을 때 실제 요청 URL과 응답 본문, 캐시 헤더를 읽고 브라우저와 공유 캐시를 구별해 담당자에게 전달하는 방법입니다.","inLanguage":"ko"}</script>
+<style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <div class="wrapper">
-    <header>
-      <a href="../index.html" class="brand">LINK-HUB.ORG</a>
-    </header>
-    <main>
-      <div class="label">// DISTRIBUTED CACHING</div>
-      <h1>웹 캐싱 시스템의 기하학적 매핑과 분산 엣지 컴퓨팅의 지형도</h1>
-      <div class="article-body">
-        <p>
-          인터넷의 트래픽 흐름이 폭발적으로 급증할 때, 전 세계의 수많은 오리진 서버(Origin Servers)가 과부하로 쓰러지는 것을 방지하고 최상의 웹 반응 속도를 유지해 주는 핵심 인프라는 분산 캐싱(Caching) 시스템입니다. 지리학적으로 멀리 떨어진 사용자들에게 미리 복사해 둔 가볍고 우아한 정적 자원들을 빛의 속도로 서빙하는 엣지 캐시 서버의 동작 규칙은, 분산 가치 네트워크와 백링크 전송망이 작동하는 방식과도 기묘하게 일맥상통합니다.
-        </p>
-        <p>
-          가치가 생성되는 근원지(Origin)의 부하를 최소화하면서 신뢰의 유입 한도를 주변 엣지 노드들로 매끄럽게 수혈하여 분산 노출 권위를 최대화하는 일, 그것이 바로 현대 컴퓨터 엔지니어링이 엣지 컴퓨팅(Edge Computing)과 CDN(Content Delivery Network)을 통해 일구어 낸 가장 아름다운 지형도이자 기하학적 매핑의 예술입니다.
-        </p>
-        
-        <h2>캐시 무효화(Cache Invalidation)의 영원한 딜레마</h2>
-        <p>
-          컴퓨터 과학의 수많은 난제 중에서도 단연 악명이 높은 것은 바로 '캐시를 언제, 어떻게 비울 것인가(Cache Invalidation)'입니다. 콘텐츠가 변경되었음에도 엣지 노드가 낡은 데이터를 영원히 간직하고 있다면, 사용자들은 신뢰할 수 없는 정보의 파편들 속에 고립되고 맙니다. 이를 위해 타임스탬프 기반의 TTL(Time-To-Live)을 짧게 세팅하거나, 리소스가 갱신되는 즉시 엣지 전역에 무효화 핑(Invalidation Ping)을 뿜어내는 정밀한 무효화 메커니즘을 설계해야 합니다.
-        </p>
-        <p>
-          이러한 캐싱 전략은 도메인의 SEO 가치 흐름과도 결을 같이 합니다. 도메인의 신용 수치가 변하고 구조의 정합성이 수정될 때, 캐싱 레이어가 노후된 지표를 실시간으로 인덱싱 봇들에게 반영해주지 못한다면 본연의 도메인 파워 가치는 왜곡되기 쉽습니다. 따라서 지능적이고 정직한 시스템에서는 캐시 버스팅(Cache Busting)과 manifest 해시 버전을 자동으로 동기화하여 인위적 오류 개입의 가능성을 원천적으로 차단합니다.
-        </p>
-
-        <h2>순수 네이티브 최적화의 우아한 마침표</h2>
-        <p>
-          복잡하게 회전하는 개발 프레임워크와 외부 유료 플러그인의 무분별한 짬처리에 기댈수록, 우리가 구축한 웹 서비스는 무거워지고 요동치는 트래픽의 파도 앞에서 속수무책으로 흔들리게 됩니다. 오직 순수 바닐라 CSS의 조화로운 레이아웃 배치와, 가볍고 우아한 static HTML 빌드, 그리고 정교한 인엣지 캐싱 라우팅만을 결합하여 군더더기 없는 0-Error 고품질 웹페이지를 창작하는 일은 엔지니어들에게 더할 나위 없이 든든한 평화를 선물해 줍니다. 칠흑 같은 어둠 속에 번져가는 푸른 새벽 공기 아래, 캐시 적중률(Cache Hit Ratio) 99.9%로 완벽하게 안정화된 분산 게이트웨이를 바라보며 우리는 다가올 냉혹한 마케팅 격랑 속에서도 우리들의 도메인 아카이브를 가장 우아하고 단단하게 수호해 낼 것입니다.
-        </p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="../posts/normal-1.html">← SaaS 아키텍처의 미래와 멀티테넌시(Multi</a>
+<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LH</span>Link Hub</a><nav aria-label="주요 탐색"><a href="/#directory">디렉터리</a><a href="/#resources">자료실</a><a href="/sitemap.xml">사이트맵</a></nav></header>
+<main>
+<h1>수정한 웹페이지가 예전 내용으로 보일 때 캐시 확인 순서</h1>
+<article>
+<p>방금 바꾼 공지가 여전히 예전 모습이라면 <strong>수정한 주소와 지금 열어 본 주소가 같은지 먼저 확인하세요.</strong> 주소가 맞으면 브라우저가 받은 문서와 서버가 보낸 캐시 지시를 차례로 읽어 볼 수 있습니다.</p>
+<h2>무엇이 달라졌는지 한 문장만 고르기</h2>
+<p>가령 접수 마감 시각을 오후 5시에서 6시로 바꿨다고 하겠습니다. 제목은 그대로인데 시각만 바뀌었다면 화면 상단만 보고는 알기 어렵습니다. 변경 전후 문구를 적고 공지 링크에서 실제로 열린 주소를 비교하세요.</p>
+<p>브라우저 개발자 도구의 네트워크 탭에서 페이지를 다시 열고 문서 요청을 선택합니다. 응답 본문에서 마감 시각을 찾으세요. 화면에 나온 문장과 응답 본문이 다르면 화면에서 별도로 불러온 자료가 있는지도 확인해 봅니다.</p>
+<h2>응답 헤더가 뜻하는 것</h2>
+<table><caption>예시 응답에서 볼 항목</caption><tbody>
+<tr><th scope="row"><code>Cache-Control: max-age=600</code></th><td>응답을 600초 동안 새 것으로 취급할 수 있다는 뜻입니다. 글을 고친 순간부터 10분을 세는 값은 아닙니다.</td></tr>
+<tr><th scope="row"><code>Age: 120</code></th><td>저장된 응답의 나이를 초 단위로 나타냅니다. 이 예에서는 120초입니다.</td></tr>
+<tr><th scope="row"><code>304</code></th><td>조건부 요청에 대한 응답입니다. 브라우저가 보관한 내용을 다시 쓰는 상황이라면 그 사본에 적힌 문구를 확인하세요.</td></tr>
+</tbody></table>
+<h2>다른 사람이 열어도 같은가요?</h2>
+<p>내 브라우저와 다른 기기에서 같은 주소를 열고 각자 본 문장과 시각을 적어 보세요. 두 결과가 다르면 브라우저가 보관한 사본이나 중간에서 공유하는 캐시가 있는지 살펴볼 단서가 됩니다. 이 비교 하나로 어느 곳에 문제가 있는지 확정할 수는 없습니다.</p>
+<p>모든 기기에서 이전 문구가 보이면 배포한 파일에 새 문장이 들어 있는지 확인하세요. 홈페이지에서 연결된 공지와 직접 열었던 공지 주소도 대조합니다. 주소가 다르면 <a href="linkhub-owned-asset-map.html">링크와 실제 도착지 확인</a>부터 진행할 수 있습니다.</p>
+<aside><p><a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Guides/Caching">MDN HTTP 캐싱 안내</a></p></aside>
+</article>
+    <nav class="post-pager" aria-label="글 이동">
+      <a class="post-pager__prev" href="normal-1.html">← 멀티테넌시 SaaS에서 고객별 자료를 구분하는 방법</a>
       <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="../posts/normal-3.html">FNV →</a>
+      <a class="post-pager__next" href="normal-3.html">FNV-1a 해시로 자료를 나눌 때 같은 이름의 파일 구별하기 →</a>
     </nav>
     </main>
-    <footer>
-      <div>&copy; 2026 LINK-HUB.ORG. All rights reserved.</div>
-    </footer>
-  </div>
+<footer><span>© 2026 Link Hub</span><a href="/">링크 허브로 돌아가기</a></footer>
 </body>
 </html>
